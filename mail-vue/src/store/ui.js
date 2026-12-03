@@ -11,6 +11,7 @@ export const useUiStore = defineStore('ui', {
         previewData: {},
         key: 0,
         dark: false,
+        theme: 'light',
         asideCount: {
             email: 0,
             send: 0,
@@ -24,9 +25,13 @@ export const useUiStore = defineStore('ui', {
         previewNotice(data) {
             this.previewData = data
             this.changePreview ++
+        },
+        setTheme(nextTheme) {
+            this.theme = nextTheme
+            this.dark = nextTheme === 'dark'
         }
     },
     persist: {
-        pick: ['accountShow','dark'],
+        pick: ['accountShow', 'dark', 'theme'],
     },
 })

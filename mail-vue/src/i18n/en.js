@@ -31,6 +31,7 @@ const en = {
     themeStyle: 'Theme',
     lightTheme: 'Light',
     darkTheme: 'Dark',
+    aeroTheme: 'Retro Aero',
     viewNotice: 'Open',
     noticeInfo: 'Information',
     change: 'Change',

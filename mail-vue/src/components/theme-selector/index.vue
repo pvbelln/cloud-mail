@@ -2,22 +2,32 @@
   <div class="theme-options" role="radiogroup" :aria-label="t('themeStyle')">
     <label
       v-for="option in themeOptions"
-      :key="option.label"
+      :key="option.value"
       class="theme-card"
-      :class="{ 'is-selected': uiStore.dark === option.dark }"
+      :class="{ 'is-selected': currentTheme === option.value }"
     >
-      <span class="theme-preview" :class="{ 'preview-dark': option.dark }" aria-hidden="true">
+      <span
+        class="theme-preview"
+        :class="{
+          'preview-dark': option.value === 'dark',
+          'preview-aero': option.value === 'aero',
+        }"
+        aria-hidden="true"
+      >
         <span class="preview-sidebar"><i/><i/><i/></span>
-        <span class="preview-main"><i/><i/><i/></span>
+        <span class="preview-main">
+          <span v-if="option.value === 'aero'" class="preview-topbar"/>
+          <i/><i/><i/>
+        </span>
       </span>
       <span class="theme-caption">
         <span>{{ t(option.label) }}</span>
         <input
           type="radio"
           :name="groupName"
-          :value="option.dark"
-          :checked="uiStore.dark === option.dark"
-          @change="changeDark(option.dark)"
+          :value="option.value"
+          :checked="currentTheme === option.value"
+          @change="changeTheme(option.value)"
         >
       </span>
     </label>
@@ -25,39 +35,42 @@
 </template>
 
 <script setup>
-import {useId} from 'vue'
+import {computed, useId} from 'vue'
 import {useI18n} from 'vue-i18n'
 import {useUiStore} from '@/store/ui.js'
+import {applyThemeToDocument, normalizeTheme} from '@/utils/theme.js'
 
 const {t} = useI18n()
 const uiStore = useUiStore()
 const groupName = useId()
 const themeOptions = [
-  {label: 'lightTheme', dark: false},
-  {label: 'darkTheme', dark: true},
+  {label: 'lightTheme', value: 'light'},
+  {label: 'darkTheme', value: 'dark'},
+  {label: 'aeroTheme', value: 'aero'},
 ]
 
-function changeDark(nextIsDark) {
-  if (nextIsDark === uiStore.dark) return
+const currentTheme = computed(() => normalizeTheme(uiStore.theme, uiStore.dark))
 
-  const root = document.documentElement
-  root.classList.toggle('dark', nextIsDark)
-  const isMobile = !window.matchMedia("(pointer: fine) and (hover: hover)").matches
-  document.getElementById('theme-color-meta')?.setAttribute(
-    'content',
-    nextIsDark ? (isMobile ? '#141414' : '#000000') : (isMobile ? '#191A23' : '#F1F1F1')
-  )
-  uiStore.dark = nextIsDark
+function changeTheme(nextTheme) {
+  const normalized = normalizeTheme(nextTheme)
+  if (normalized === currentTheme.value) return
+
+  applyThemeToDocument(normalized)
+  uiStore.setTheme(normalized)
 }
 </script>
 
 <style scoped lang="scss">
 .theme-options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 180px));
+  grid-template-columns: repeat(3, minmax(0, 180px));
   gap: 16px;
   width: 100%;
-  max-width: 376px;
+  max-width: 572px;
+
+  @media (max-width: 640px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 .theme-card {
@@ -83,6 +96,7 @@ function changeDark(nextIsDark) {
 }
 
 .theme-preview {
+  position: relative;
   display: flex;
   aspect-ratio: 1.6;
   overflow: hidden;
@@ -135,6 +149,67 @@ function changeDark(nextIsDark) {
 
       i:first-child {
         background: #409eff;
+      }
+    }
+  }
+
+  &.preview-aero {
+    border-color: #6fb7e9;
+    background:
+      radial-gradient(circle at 88% 82%, rgba(86, 224, 178, 0.45), transparent 46%),
+      linear-gradient(180deg, #dff3ff 0%, #f5fbff 48%, #e4f6ff 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0 0 54% 0;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.48), rgba(255, 255, 255, 0.04));
+      pointer-events: none;
+    }
+
+    i {
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #c6e6fb, #9fd2f5);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .preview-sidebar {
+      gap: 7px;
+      padding: 10px 6px;
+      background: linear-gradient(180deg, #c7e8ff 0%, #9ad2f8 55%, #84c7ef 100%);
+      border-right: 1px solid #75b7e6;
+      box-shadow: inset -1px 0 0 rgba(255, 255, 255, 0.65);
+
+      i:first-child {
+        height: 8px;
+        background: linear-gradient(180deg, #6be37a 0%, #26b859 52%, #1ca34e 100%);
+        border: 1px solid #188c43;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      }
+
+      i:nth-child(2) {
+        background: linear-gradient(180deg, #ffffff 0%, #c6e8ff 100%);
+        border: 1px solid #59a8e6;
+      }
+    }
+
+    .preview-main {
+      gap: 8px;
+      padding: 0 8px 8px;
+
+      .preview-topbar {
+        display: block;
+        height: 14px;
+        margin: 0 -8px 2px;
+        background: linear-gradient(180deg, #ffffff 0%, #d8efff 50%, #bddff8 52%, #d4eeff 100%);
+        border-bottom: 1px solid #8ac0ea;
+      }
+
+      i:nth-of-type(1) {
+        width: 62%;
+        background: linear-gradient(180deg, #4cb4ff, #1b82d6);
       }
     }
   }

@@ -9,17 +9,31 @@
   <link rel="icon" href="/public/mail.png" type="image/png">
   <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   <script>
-    const uiStoreStr =  localStorage.getItem('ui')
-    let isDark = false
+    const uiStoreStr = localStorage.getItem('ui')
+    let theme = 'light'
     if (uiStoreStr) {
-      const uiStore =  JSON.parse(uiStoreStr)
-      isDark = uiStore.dark
+      try {
+        const uiStore = JSON.parse(uiStoreStr)
+        if (uiStore.theme === 'dark' || uiStore.theme === 'aero' || uiStore.theme === 'light') {
+          theme = uiStore.theme
+        } else if (uiStore.dark) {
+          theme = 'dark'
+        }
+      } catch (e) {
+        theme = 'light'
+      }
       const root = document.documentElement
-      root.setAttribute('class', isDark ? 'dark' : '');
+      root.classList.toggle('dark', theme === 'dark')
+      root.classList.toggle('theme-aero', theme === 'aero')
     }
     const metaTag = document.getElementById('theme-color-meta');
-    const isMobile =  !window.matchMedia("(pointer: fine) and (hover: hover)").matches;
-    metaTag.setAttribute('content', isDark ? (isMobile ? '#141414' : '#000000') : (isMobile ? '#FFFFFF' : '#F1F1F1'));
+    const isMobile = !window.matchMedia("(pointer: fine) and (hover: hover)").matches;
+    const metaColor = theme === 'dark'
+      ? (isMobile ? '#141414' : '#000000')
+      : theme === 'aero'
+        ? (isMobile ? '#2788dc' : '#cbe8ff')
+        : (isMobile ? '#FFFFFF' : '#F1F1F1');
+    metaTag.setAttribute('content', metaColor);
   </script>
 </head>
 <style>
@@ -28,6 +42,9 @@
   }
   .dark {
     background: #141414;
+  }
+  .theme-aero {
+    background: linear-gradient(180deg, #b8e1ff 0%, #e4f4ff 45%, #d6f5ec 100%);
   }
   #loading-first {
     position: fixed;

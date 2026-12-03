@@ -31,6 +31,7 @@ const zh = {
     themeStyle: '主题样式',
     lightTheme: '浅色',
     darkTheme: '深色',
+    aeroTheme: '复古 Aero',
     viewNotice: '查看',
     noticeInfo: '公告信息',
     change: '修改',

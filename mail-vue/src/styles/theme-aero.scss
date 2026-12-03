@@ -1,0 +1,572 @@
+/* ==========================================================================
+   Retro 2010 Email + Frutiger Aero Theme
+   Scoped strictly under html.theme-aero so Light & Dark themes remain untouched.
+   ========================================================================== */
+
+html.theme-aero {
+  /* Core Element Plus & App palette */
+  --el-color-primary: #1a8fe3;
+  --el-color-primary-dark-2: #0f6cb8;
+  --el-color-primary-light-3: #4db2f7;
+  --el-color-primary-light-5: #7dc9fa;
+  --el-color-primary-light-7: #b2dffc;
+  --el-color-primary-light-8: #d2eeff;
+  --el-color-primary-light-9: #eaf6ff;
+
+  --el-bg-color: #f4faff;
+  --el-bg-color-page: #dff2ff;
+  --el-bg-color-overlay: rgba(250, 253, 255, 0.94);
+  --el-fill-color-blank: rgba(255, 255, 255, 0.92);
+  --el-fill-color-light: #e9f5ff;
+  --el-fill-color-lighter: #f2f9ff;
+  --el-border-color: #9ec8ea;
+  --el-border-color-light: #b8d9f3;
+  --el-border-color-lighter: #cde4f7;
+  --el-text-color-primary: #14334d;
+  --el-text-color-regular: #244866;
+  --el-text-color-secondary: #4e6f8c;
+
+  /* App semantic variables */
+  --extra-light-fill: #eef8ff;
+  --settings-page-background: transparent;
+  --light-ill: #e4f3ff;
+  --light-border: #a5cdf0;
+  --header-actions-border: inset 0 -1px 0 0 #8fbfe6, inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
+  --aside-backgound: linear-gradient(180deg, #d7f0ff 0%, #b7e1fc 46%, #a3d7f6 78%, #b9ebd9 100%);
+  --aside-menu-active-background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(212, 238, 255, 0.96) 52%, rgba(182, 224, 255, 0.96) 100%);
+  --loadding-background: rgba(232, 246, 255, 0.78);
+  --dark-border: #7db4e0;
+  --base-fill: #dceeff;
+  --regular-text-color: #2b506e;
+  --light-border-color: #b5d7f2;
+  --aside-right-border: 2px 0 12px rgba(24, 96, 158, 0.18), inset -1px 0 0 rgba(255, 255, 255, 0.75);
+  --choose-account-background: linear-gradient(180deg, #ffffff 0%, #d4eeff 52%, #bfe4ff 100%);
+  --email-scroll-content-color: #53728d;
+  --search-hit-background: #fff1a8;
+  --email-hover-background: linear-gradient(180deg, #f5fbff 0%, #dff2ff 100%);
+  --email-right-click-background: #e3f4ff;
+  --login-border: 1px solid rgba(255, 255, 255, 0.85);
+  --form-desc-color: #3f6788;
+  --login-switch-color: #0d6ec2;
+  --scrollbar-track-color: #82b8e2;
+  --base-border-color: #9ec8ea;
+  --secondary-text-color: #557693;
+  --message-block-color: rgba(210, 236, 255, 0.25);
+
+  /* Aero tokens */
+  --aero-glass-top: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 243, 255, 0.94) 49%, rgba(203, 232, 252, 0.96) 51%, rgba(226, 245, 255, 0.95) 100%);
+  --aero-toolbar-bg: linear-gradient(180deg, #f9fdff 0%, #e4f3ff 49%, #d2ebff 51%, #e8f6ff 100%);
+  --aero-panel-shadow: 0 6px 20px rgba(22, 92, 152, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  --aero-btn-blue: linear-gradient(180deg, #6cc6ff 0%, #2b9cf0 48%, #127fd6 52%, #29a4f4 100%);
+  --aero-btn-blue-hover: linear-gradient(180deg, #85d1ff 0%, #3aa8f8 48%, #1b8ce3 52%, #42b5ff 100%);
+  --aero-btn-green: linear-gradient(180deg, #7be87e 0%, #33c556 48%, #1aa642 52%, #39cf72 100%);
+  --aero-btn-green-hover: linear-gradient(180deg, #91ef94 0%, #44d366 48%, #22b64d 52%, #4ddb83 100%);
+  --aero-btn-silver: linear-gradient(180deg, #ffffff 0%, #eef7ff 49%, #d9ecfc 51%, #eef8ff 100%);
+
+  /* Classic 2010 clean UI font stack */
+  body {
+    font-family: "Segoe UI", Tahoma, "Microsoft YaHei", "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(ellipse 68% 48% at 14% 10%, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0) 68%),
+      radial-gradient(ellipse 56% 52% at 92% 92%, rgba(92, 231, 184, 0.34) 0%, rgba(92, 231, 184, 0) 65%),
+      radial-gradient(ellipse 46% 42% at 78% 12%, rgba(94, 198, 255, 0.34) 0%, rgba(94, 198, 255, 0) 68%),
+      linear-gradient(180deg, #c6e8ff 0%, #e5f5ff 42%, #daf4f6 100%);
+    color: var(--el-text-color-primary);
+  }
+
+  /* ========================================================================
+     1. Main Shell & Top Header Bar (Windows Live Mail / Vista Aero Glass)
+     ======================================================================== */
+  .layout {
+    background: transparent;
+  }
+
+  .main-container {
+    background:
+      radial-gradient(circle at 96% 96%, rgba(102, 230, 188, 0.22), transparent 36%),
+      linear-gradient(180deg, rgba(244, 251, 255, 0.88) 0%, rgba(235, 247, 255, 0.9) 100%);
+  }
+
+  .el-header {
+    background: var(--aero-glass-top) !important;
+    border-bottom: 1px solid #7eb6e2 !important;
+    box-shadow: 0 2px 8px rgba(24, 96, 158, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+  }
+
+  .header {
+    .breadcrumb-item {
+      color: #0e3b64;
+      font-weight: 600;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .writer {
+      background: var(--aero-btn-green) !important;
+      border: 1px solid #168c3a !important;
+      color: #ffffff !important;
+      border-radius: 6px !important;
+      box-shadow: 0 1px 4px rgba(18, 128, 56, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.72);
+    }
+
+    .avatar {
+      padding: 2px 6px 2px 2px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(211, 237, 255, 0.85));
+      border: 1px solid #8ec2ea;
+      box-shadow: 0 1px 3px rgba(20, 90, 148, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: all 0.16s ease;
+
+      &:hover {
+        border-color: #4aa3e8;
+        box-shadow: 0 0 8px rgba(56, 168, 255, 0.35), inset 0 1px 0 #ffffff;
+      }
+
+      .avatar-text {
+        background: var(--aero-btn-blue) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.75);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      }
+
+      .setting-icon {
+        color: #1c5584;
+      }
+    }
+  }
+
+  /* ========================================================================
+     2. Sidebar (Translucent Ice-Blue Aero Glass + Glossy Green Compose Pill)
+     ======================================================================== */
+  .el-aside {
+    border-right: 1px solid #78b3e0;
+    backdrop-filter: blur(14px);
+
+    .el-scrollbar__wrap--hidden-default,
+    .el-scrollbar__wrap {
+      background: var(--aside-backgound) !important;
+    }
+
+    .title {
+      color: #0b3c69 !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(220, 243, 255, 0.35) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow: 0 1px 4px rgba(17, 86, 146, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+
+      .logo {
+        filter: drop-shadow(0 2px 3px rgba(14, 78, 134, 0.28));
+      }
+    }
+
+    .compose-bar {
+      position: relative;
+      overflow: hidden;
+      background: var(--aero-btn-green) !important;
+      border: 1px solid #158739 !important;
+      border-radius: 7px !important;
+      color: #ffffff !important;
+      font-weight: 600;
+      letter-spacing: 0.3px;
+      text-shadow: 0 -1px 0 rgba(10, 92, 34, 0.55);
+      box-shadow:
+        0 3px 9px rgba(23, 145, 67, 0.32),
+        inset 0 1px 0 rgba(255, 255, 255, 0.82),
+        inset 0 -1px 2px rgba(11, 108, 42, 0.32);
+      transition: all 0.16s ease;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        right: 2px;
+        top: 1px;
+        height: 48%;
+        border-radius: 6px 6px 12px 12px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.56) 0%, rgba(255, 255, 255, 0.08) 100%);
+        pointer-events: none;
+      }
+
+      &:hover {
+        background: var(--aero-btn-green-hover) !important;
+        box-shadow:
+          0 4px 12px rgba(32, 173, 86, 0.42),
+          0 0 10px rgba(102, 235, 140, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+
+      &:active {
+        transform: translateY(1px);
+        box-shadow: inset 0 2px 5px rgba(12, 92, 38, 0.45);
+      }
+    }
+
+    .manage-title {
+      color: #245780 !important;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+      padding-top: 8px;
+      padding-bottom: 4px;
+      border-top: 1px solid rgba(115, 173, 218, 0.55);
+      margin: 12px 14px 4px;
+      padding-left: 6px;
+    }
+
+    .el-menu {
+      --el-menu-text-color: #123e66 !important;
+      --el-menu-active-color: #093055 !important;
+      background: transparent !important;
+    }
+
+    .el-menu-item {
+      background: transparent !important;
+      color: #123e66 !important;
+      border: 1px solid transparent;
+      border-radius: 5px !important;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.68);
+      transition: all 0.14s ease;
+
+      &:hover {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(214, 240, 255, 0.78) 100%) !important;
+        border-color: rgba(116, 182, 232, 0.78);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      }
+    }
+
+    .choose-item {
+      background: var(--aside-menu-active-background) !important;
+      color: #083258 !important;
+      font-weight: 600 !important;
+      border: 1px solid #59a5e2 !important;
+      box-shadow:
+        0 2px 6px rgba(24, 108, 178, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(124, 192, 245, 0.45);
+    }
+  }
+
+  /* ========================================================================
+     3. 2010 Classic Email Toolbar & Mail List (Interactive Retro Feel)
+     ======================================================================== */
+  .email-container,
+  .box {
+    .header-actions {
+      background: var(--aero-toolbar-bg) !important;
+      box-shadow: var(--header-actions-border) !important;
+
+      .icon {
+        border-radius: 4px;
+        border: 1px solid transparent;
+        color: #1a4f7a;
+        transition: all 0.12s ease;
+
+        &:hover {
+          background: linear-gradient(180deg, #ffffff 0%, #d8efff 50%, #c0e4ff 100%);
+          border-color: #7eb7e4;
+          box-shadow: 0 1px 2px rgba(18, 86, 145, 0.14), inset 0 1px 0 #ffffff;
+          color: #0d66b5;
+        }
+      }
+
+      .email-count {
+        color: #305d82;
+        font-weight: 500;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+    }
+  }
+
+  .email-container {
+    background: rgba(255, 255, 255, 0.76);
+
+    .email-row {
+      background: rgba(255, 255, 255, 0.88);
+      border-bottom: 1px solid #d5e8f7 !important;
+      transition: background 0.12s ease, box-shadow 0.12s ease;
+
+      &:nth-child(even) {
+        background: rgba(240, 249, 255, 0.82);
+      }
+
+      &:hover {
+        background: var(--email-hover-background) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 #a3d2f5;
+      }
+
+      &[data-checked="true"] {
+        background: linear-gradient(180deg, #dff2ff 0%, #c4e6ff 100%) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -1px 0 #84c0ee;
+      }
+
+      &.right-checked {
+        background: linear-gradient(180deg, #e2f5ff 0%, #cceaff 100%) !important;
+      }
+
+      .unread {
+        background: radial-gradient(circle at 32% 30%, #b5f3ff 0%, #1ea2f2 48%, #0d6ec2 100%) !important;
+        box-shadow: 0 0 6px rgba(30, 162, 242, 0.65), inset 0 1px 1px rgba(255, 255, 255, 0.85);
+      }
+
+      .code-tag {
+        background: linear-gradient(180deg, #e7fbf2 0%, #c6f4e1 100%);
+        border: 1px solid #68cfa7;
+        border-radius: 999px;
+        padding: 0 6px;
+        color: #0e6f4c !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      }
+
+      .email-time,
+      .phone-time {
+        color: #4b6e8c;
+      }
+    }
+  }
+
+  /* ========================================================================
+     4. Account Side Panel
+     ======================================================================== */
+  .account-box {
+    background: linear-gradient(180deg, rgba(235, 247, 255, 0.92) 0%, rgba(220, 242, 255, 0.88) 100%) !important;
+    border-right: 1px solid #96c4e8 !important;
+
+    .head-opt {
+      background: var(--aero-toolbar-bg) !important;
+      border-bottom: 1px solid #98c5e9 !important;
+    }
+
+    .item.el-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 248, 255, 0.92) 100%) !important;
+      border: 1px solid #a9d0ef !important;
+      border-radius: 6px !important;
+      box-shadow: 0 2px 5px rgba(22, 92, 152, 0.08), inset 0 1px 0 #ffffff !important;
+
+      &:hover {
+        border-color: #5ca9e6 !important;
+        box-shadow: 0 3px 9px rgba(28, 122, 196, 0.16), inset 0 1px 0 #ffffff !important;
+      }
+
+      &.choose-item {
+        background: var(--choose-account-background) !important;
+        border-color: #469ee4 !important;
+        box-shadow: 0 2px 8px rgba(24, 118, 196, 0.2), inset 0 1px 0 #ffffff !important;
+      }
+    }
+  }
+
+  /* ========================================================================
+     5. Email Reader & Compose Window (Aero Glass Window Frame)
+     ======================================================================== */
+  .box {
+    .email-title {
+      color: #0e385c;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .email-info {
+      background: linear-gradient(180deg, #f7fcff 0%, #e5f4ff 100%);
+      border: 1px solid #a6cef0;
+      border-radius: 8px;
+      padding: 14px 16px;
+      box-shadow: 0 2px 8px rgba(22, 96, 158, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    }
+
+    .att-item {
+      background: linear-gradient(180deg, #ffffff 0%, #e9f5ff 100%) !important;
+      border: 1px solid #9ec8ea !important;
+      border-radius: 6px !important;
+      box-shadow: 0 1px 4px rgba(18, 86, 145, 0.1), inset 0 1px 0 #ffffff;
+    }
+  }
+
+  .write-box {
+    background: rgba(247, 252, 255, 0.96) !important;
+    border: 1px solid #6eb0e4 !important;
+    border-radius: 10px !important;
+    box-shadow:
+      0 14px 36px rgba(12, 68, 118, 0.28),
+      0 0 0 1px rgba(255, 255, 255, 0.8) inset !important;
+    backdrop-filter: blur(16px);
+
+    .title {
+      background: var(--aero-glass-top) !important;
+      border-bottom: 1px solid #8fc0e6 !important;
+      color: #0e3b64 !important;
+      border-radius: 9px 9px 0 0;
+    }
+  }
+
+  /* ========================================================================
+     6. Settings & System Settings Cards
+     ======================================================================== */
+  .settings-page,
+  .settings-container {
+    background: transparent !important;
+
+    .settings-card {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(238, 248, 255, 0.92) 100%) !important;
+      border: 1px solid #9ec8ea !important;
+      border-radius: 10px !important;
+      box-shadow: var(--aero-panel-shadow) !important;
+
+      .card-title {
+        color: #0e3b64;
+        text-shadow: 0 1px 0 rgba(255, 255, 255, 0.88);
+      }
+    }
+  }
+
+  /* ========================================================================
+     7. Login Page (Frutiger Aero Sky + Floating Glass Card)
+     ======================================================================== */
+  #login-box {
+    #background-wrap {
+      background:
+        radial-gradient(ellipse 64% 48% at 22% 16%, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 68%),
+        radial-gradient(ellipse 72% 46% at 80% 88%, rgba(84, 224, 152, 0.55) 0%, rgba(84, 224, 152, 0) 70%),
+        linear-gradient(180deg, #1b8be8 0%, #52bdf8 44%, #9ee6ff 78%, #bff5e5 100%) !important;
+    }
+
+    .form-wrapper .container {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(232, 247, 255, 0.84) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      border-radius: 14px !important;
+      box-shadow:
+        0 18px 42px rgba(10, 74, 128, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        inset 0 0 18px rgba(130, 212, 255, 0.25) !important;
+      backdrop-filter: blur(14px);
+    }
+
+    .form-title {
+      color: #0c3d6a;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+  }
+
+  /* ========================================================================
+     8. Element Plus Controls (Glossy Buttons, Recessed Glass Inputs, Dialogs)
+     ======================================================================== */
+  .el-button--primary {
+    position: relative;
+    overflow: hidden;
+    background: var(--aero-btn-blue) !important;
+    border: 1px solid #0e6ab8 !important;
+    border-radius: 5px;
+    color: #ffffff !important;
+    text-shadow: 0 -1px 0 rgba(9, 64, 114, 0.5);
+    box-shadow:
+      0 2px 5px rgba(18, 108, 182, 0.26),
+      inset 0 1px 0 rgba(255, 255, 255, 0.72);
+
+    &:hover,
+    &:focus-visible {
+      background: var(--aero-btn-blue-hover) !important;
+      border-color: #1378ce !important;
+      box-shadow:
+        0 2px 8px rgba(24, 138, 224, 0.38),
+        0 0 8px rgba(96, 198, 255, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    &:active {
+      transform: translateY(1px);
+      box-shadow: inset 0 2px 4px rgba(9, 62, 112, 0.4);
+    }
+  }
+
+  .el-button--default:not(.is-text):not(.is-link) {
+    background: var(--aero-btn-silver) !important;
+    border: 1px solid #8ebce0 !important;
+    border-radius: 5px;
+    color: #16446b !important;
+    text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    box-shadow: 0 1px 2px rgba(20, 86, 145, 0.1), inset 0 1px 0 #ffffff;
+
+    &:hover,
+    &:focus-visible {
+      background: linear-gradient(180deg, #ffffff 0%, #e5f5ff 49%, #cce9ff 51%, #e8f7ff 100%) !important;
+      border-color: #4aa3e8 !important;
+      color: #0b4a82 !important;
+      box-shadow: 0 0 6px rgba(74, 163, 232, 0.35), inset 0 1px 0 #ffffff;
+    }
+  }
+
+  .el-input__wrapper,
+  .el-select__wrapper,
+  .el-textarea__inner {
+    background: linear-gradient(180deg, #f3faff 0%, #ffffff 35%) !important;
+    box-shadow:
+      0 0 0 1px #95c2e6 inset,
+      inset 0 1px 3px rgba(18, 80, 134, 0.14) !important;
+    border-radius: 5px;
+
+    &:hover {
+      box-shadow:
+        0 0 0 1px #59a8e6 inset,
+        inset 0 1px 3px rgba(18, 80, 134, 0.14) !important;
+    }
+
+    &.is-focus,
+    &.is-focused,
+    &:focus {
+      box-shadow:
+        0 0 0 1px #1a8fe3 inset,
+        0 0 0 3px rgba(45, 162, 255, 0.24),
+        inset 0 1px 2px rgba(18, 80, 134, 0.12) !important;
+    }
+  }
+
+  .el-dialog {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(235, 247, 255, 0.96) 100%) !important;
+    border: 1px solid #6fb0e3;
+    border-radius: 10px !important;
+    box-shadow:
+      0 14px 36px rgba(15, 76, 130, 0.26),
+      inset 0 1px 0 #ffffff !important;
+    overflow: hidden;
+
+    .el-dialog__header {
+      background: var(--aero-glass-top);
+      border-bottom: 1px solid #96c4e8;
+      margin-right: 0;
+      padding: 12px 18px;
+    }
+
+    .el-dialog__title {
+      color: #0e3b64;
+      font-weight: 600;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+  }
+
+  .el-popper.is-light,
+  .el-dropdown-menu,
+  .detail-dropdown {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(237, 248, 255, 0.96) 100%) !important;
+    border: 1px solid #89bce4 !important;
+    box-shadow: 0 8px 24px rgba(18, 86, 146, 0.2), inset 0 1px 0 #ffffff !important;
+  }
+
+  .el-tag {
+    background: linear-gradient(180deg, #f1faff 0%, #d4eeff 100%);
+    border-color: #8cc2eb;
+    color: #13578d;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+
+  .el-table {
+    --el-table-header-bg-color: #e3f3ff;
+    --el-table-tr-bg-color: rgba(255, 255, 255, 0.92);
+    --el-table-row-hover-bg-color: #dff2ff;
+    --el-table-border-color: #c2dff5;
+  }
+
+  .theme-card {
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 248, 255, 0.92) 100%);
+    box-shadow: 0 2px 6px rgba(20, 88, 148, 0.1), inset 0 1px 0 #ffffff;
+  }
+}
