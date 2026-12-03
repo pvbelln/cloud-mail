@@ -81,6 +81,12 @@ const userService = {
 		await c.env.kv.put(KvConst.AUTH_INFO + userId, JSON.stringify(authInfo), { expirationTtl: constant.TOKEN_EXPIRE });
 	},
 
+	async upgradePasswordHash(c, userId, password) {
+		const { salt, hash } = await cryptoUtils.hashPassword(password);
+		await orm(c).update(user).set({ password: hash, salt }).where(eq(user.userId, userId)).run();
+		return { salt, hash };
+	},
+
 	selectByEmail(c, email) {
 		return orm(c).select().from(user).where(
 			and(

@@ -255,6 +255,13 @@ const loginService = {
 			throw new BizError(t('IncorrectPwd'));
 		}
 
+		// Seamlessly upgrade legacy SHA-256 hashes to PBKDF2-SHA256 on successful login
+		if (!noVerifyPwd && cryptoUtils.needsRehash(userRow.password)) {
+			const upgraded = await userService.upgradePasswordHash(c, userRow.userId, password);
+			userRow.salt = upgraded.salt;
+			userRow.password = upgraded.hash;
+		}
+
 		const uuid = uuidv4();
 		const jwt = await JwtUtils.generateToken(c,{ userId: userRow.userId, token: uuid, gen: constant.AUTH_GEN });
 
