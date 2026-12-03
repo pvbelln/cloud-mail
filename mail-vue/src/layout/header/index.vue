@@ -12,7 +12,7 @@
         @click="openSend"
       >
         <el-icon :size="23">
-          <Icon icon="hugeicons:quill-write-01"/>
+          <Icon :icon="themeIcon('hugeicons:quill-write-01')"/>
         </el-icon>
       </el-button>
     </div>
@@ -115,8 +115,10 @@ import emailSearch from '@/components/email-search/index.vue'
 import allEmailSearch from '@/components/all-email-search/index.vue'
 import {useEmailStore} from '@/store/email.js'
 import {useSendStore} from '@/store/send.js'
+import {useThemeIcon} from '@/utils/theme-icon.js'
 
 const {t} = useI18n();
+const themeIcon = useThemeIcon();
 const route = useRoute();
 const settingStore = useSettingStore();
 const userStore = useUserStore();

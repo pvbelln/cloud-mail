@@ -14,7 +14,9 @@
         }"
         aria-hidden="true"
       >
-        <span class="preview-sidebar"><i/><i/><i/></span>
+        <span class="preview-sidebar">
+          <i/><i/><i/>
+        </span>
         <span class="preview-main">
           <span v-if="option.value === 'aero'" class="preview-topbar"/>
           <i/><i/><i/>

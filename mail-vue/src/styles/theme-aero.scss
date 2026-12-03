@@ -1,6 +1,7 @@
 /* ==========================================================================
    Retro 2010 Email + Frutiger Aero Theme
-   Scoped strictly under html.theme-aero so Light & Dark themes remain untouched.
+   Shared by Aero (New) and Aero (Classic) under html.theme-aero.
+   Light & Dark themes remain completely untouched.
    ========================================================================== */
 
 html.theme-aero {
@@ -15,8 +16,9 @@ html.theme-aero {
 
   --el-bg-color: #f4faff;
   --el-bg-color-page: #dff2ff;
-  --el-bg-color-overlay: rgba(250, 253, 255, 0.94);
-  --el-fill-color-blank: rgba(255, 255, 255, 0.92);
+  /* Opaque bright glass-white so dropdowns & search panels never bleed through */
+  --el-bg-color-overlay: #f8fcff;
+  --el-fill-color-blank: #ffffff;
   --el-fill-color-light: #e9f5ff;
   --el-fill-color-lighter: #f2f9ff;
   --el-border-color: #9ec8ea;
@@ -33,8 +35,8 @@ html.theme-aero {
   --light-border: #a5cdf0;
   --header-actions-border: inset 0 -1px 0 0 #8fbfe6, inset 0 1px 0 0 rgba(255, 255, 255, 0.92);
   --aside-backgound: linear-gradient(180deg, #d7f0ff 0%, #b7e1fc 46%, #a3d7f6 78%, #b9ebd9 100%);
-  --aside-menu-active-background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(212, 238, 255, 0.96) 52%, rgba(182, 224, 255, 0.96) 100%);
-  --loadding-background: rgba(232, 246, 255, 0.78);
+  --aside-menu-active-background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(212, 238, 255, 0.98) 52%, rgba(182, 224, 255, 0.98) 100%);
+  --loadding-background: rgba(232, 246, 255, 0.84);
   --dark-border: #7db4e0;
   --base-fill: #dceeff;
   --regular-text-color: #2b506e;
@@ -54,7 +56,7 @@ html.theme-aero {
   --message-block-color: rgba(210, 236, 255, 0.25);
 
   /* Aero tokens */
-  --aero-glass-top: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(226, 243, 255, 0.94) 49%, rgba(203, 232, 252, 0.96) 51%, rgba(226, 245, 255, 0.95) 100%);
+  --aero-glass-top: linear-gradient(180deg, #ffffff 0%, #e2f3ff 49%, #cbe8fc 51%, #e2f5ff 100%);
   --aero-toolbar-bg: linear-gradient(180deg, #f9fdff 0%, #e4f3ff 49%, #d2ebff 51%, #e8f6ff 100%);
   --aero-panel-shadow: 0 6px 20px rgba(22, 92, 152, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
   --aero-btn-blue: linear-gradient(180deg, #6cc6ff 0%, #2b9cf0 48%, #127fd6 52%, #29a4f4 100%);
@@ -75,7 +77,9 @@ html.theme-aero {
   }
 
   /* ========================================================================
-     1. Main Shell & Top Header Bar (Windows Live Mail / Vista Aero Glass)
+     1. Main Shell & Top Header Bar
+        NOTE: Do NOT put backdrop-filter on .el-header / .el-aside / .write-box
+        so they never trap poppers or create low z-index stacking contexts.
      ======================================================================== */
   .layout {
     background: transparent;
@@ -84,14 +88,15 @@ html.theme-aero {
   .main-container {
     background:
       radial-gradient(circle at 96% 96%, rgba(102, 230, 188, 0.22), transparent 36%),
-      linear-gradient(180deg, rgba(244, 251, 255, 0.88) 0%, rgba(235, 247, 255, 0.9) 100%);
+      linear-gradient(180deg, rgba(244, 251, 255, 0.92) 0%, rgba(235, 247, 255, 0.94) 100%);
   }
 
   .el-header {
+    position: relative;
+    z-index: 30;
     background: var(--aero-glass-top) !important;
     border-bottom: 1px solid #7eb6e2 !important;
     box-shadow: 0 2px 8px rgba(24, 96, 158, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(12px);
   }
 
   .header {
@@ -110,11 +115,13 @@ html.theme-aero {
     }
 
     .avatar {
-      padding: 2px 6px 2px 2px;
-      border-radius: 999px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(211, 237, 255, 0.85));
+      padding: 3px 6px 3px 3px;
+      margin-right: 10px;
+      gap: 2px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, #ffffff 0%, #d8efff 100%);
       border: 1px solid #8ec2ea;
-      box-shadow: 0 1px 3px rgba(20, 90, 148, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      box-shadow: 0 1px 3px rgba(20, 90, 148, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.95);
       transition: all 0.16s ease;
 
       &:hover {
@@ -125,22 +132,93 @@ html.theme-aero {
       .avatar-text {
         background: var(--aero-btn-blue) !important;
         color: #ffffff !important;
-        border: 1px solid rgba(255, 255, 255, 0.75);
-        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+        border-radius: 7px !important;
+        border: 1px solid #0f72c4 !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72);
+        text-shadow: 0 -1px 0 rgba(8, 58, 108, 0.45);
       }
 
       .setting-icon {
         color: #1c5584;
+        margin-right: 0 !important;
+        bottom: auto !important;
       }
     }
   }
 
+  .user-details {
+    .details-avatar {
+      background: var(--aero-btn-blue) !important;
+      color: #ffffff !important;
+      border: 1px solid #0e6ab8 !important;
+      box-shadow: 0 3px 8px rgba(18, 108, 182, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.78);
+      text-shadow: 0 -1px 0 rgba(8, 58, 108, 0.45);
+    }
+  }
+
   /* ========================================================================
-     2. Sidebar (Translucent Ice-Blue Aero Glass + Glossy Green Compose Pill)
+     2. Search Bar & Floating Search Panel (email-search & all-email-search)
+     ======================================================================== */
+  .email-search,
+  .all-email-search {
+    z-index: 40;
+
+    .search-placeholder {
+      background: linear-gradient(180deg, #eef7ff 0%, #ffffff 42%) !important;
+      border: 1px solid #8ebce0;
+      box-shadow: inset 0 1px 3px rgba(18, 80, 134, 0.14), 0 1px 0 rgba(255, 255, 255, 0.85);
+      color: #4b6f8f;
+
+      &:hover {
+        border-color: #4da3e6;
+      }
+    }
+
+    .search-panel-shell {
+      z-index: 1200;
+      background: transparent !important;
+    }
+
+    .search-panel {
+      background: linear-gradient(180deg, #ffffff 0%, #edf7ff 100%) !important;
+      border: 1px solid #7ab5e4 !important;
+      border-radius: 8px !important;
+      box-shadow: 0 12px 28px rgba(15, 74, 128, 0.24), inset 0 1px 0 #ffffff !important;
+
+      .el-card__body {
+        background: transparent !important;
+      }
+    }
+
+    /* Keep top search input borderless inside the search panel as designed */
+    .search-input .el-input__wrapper,
+    .search-input .el-input__wrapper:hover,
+    .search-input .el-input__wrapper.is-focus {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .search-options .el-radio-button__inner {
+      background: var(--aero-btn-silver);
+      border: 1px solid #96c3e6 !important;
+      color: #16446b;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .search-options .el-radio-button.is-active .el-radio-button__inner {
+      background: var(--aero-btn-blue) !important;
+      border-color: #0e6ab8 !important;
+      color: #ffffff !important;
+      text-shadow: 0 -1px 0 rgba(9, 64, 114, 0.45);
+      box-shadow: 0 1px 4px rgba(18, 108, 182, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.7) !important;
+    }
+  }
+
+  /* ========================================================================
+     3. Sidebar (Translucent Ice-Blue Aero Glass + Glossy Green Compose Pill)
      ======================================================================== */
   .el-aside {
     border-right: 1px solid #78b3e0;
-    backdrop-filter: blur(14px);
 
     .el-scrollbar__wrap--hidden-default,
     .el-scrollbar__wrap {
@@ -150,9 +228,9 @@ html.theme-aero {
     .title {
       color: #0b3c69 !important;
       text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.65) 0%, rgba(220, 243, 255, 0.35) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow: 0 1px 4px rgba(17, 86, 146, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(220, 243, 255, 0.45) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 1px 4px rgba(17, 86, 146, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.95);
 
       .logo {
         filter: drop-shadow(0 2px 3px rgba(14, 78, 134, 0.28));
@@ -249,7 +327,7 @@ html.theme-aero {
   }
 
   /* ========================================================================
-     3. 2010 Classic Email Toolbar & Mail List (Interactive Retro Feel)
+     4. 2010 Classic Email Toolbar & Mail List (Interactive Retro Feel)
      ======================================================================== */
   .email-container,
   .box {
@@ -258,6 +336,9 @@ html.theme-aero {
       box-shadow: var(--header-actions-border) !important;
 
       .icon {
+        box-sizing: content-box;
+        padding: 3px;
+        margin: -3px;
         border-radius: 4px;
         border: 1px solid transparent;
         color: #1a4f7a;
@@ -283,12 +364,12 @@ html.theme-aero {
     background: rgba(255, 255, 255, 0.76);
 
     .email-row {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.92);
       border-bottom: 1px solid #d5e8f7 !important;
       transition: background 0.12s ease, box-shadow 0.12s ease;
 
       &:nth-child(even) {
-        background: rgba(240, 249, 255, 0.82);
+        background: rgba(240, 249, 255, 0.88);
       }
 
       &:hover {
@@ -327,10 +408,10 @@ html.theme-aero {
   }
 
   /* ========================================================================
-     4. Account Side Panel
+     5. Account Side Panel
      ======================================================================== */
   .account-box {
-    background: linear-gradient(180deg, rgba(235, 247, 255, 0.92) 0%, rgba(220, 242, 255, 0.88) 100%) !important;
+    background: linear-gradient(180deg, #ebf7ff 0%, #dcf2ff 100%) !important;
     border-right: 1px solid #96c4e8 !important;
 
     .head-opt {
@@ -339,7 +420,7 @@ html.theme-aero {
     }
 
     .item.el-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(236, 248, 255, 0.92) 100%) !important;
+      background: linear-gradient(180deg, #ffffff 0%, #ecf8ff 100%) !important;
       border: 1px solid #a9d0ef !important;
       border-radius: 6px !important;
       box-shadow: 0 2px 5px rgba(22, 92, 152, 0.08), inset 0 1px 0 #ffffff !important;
@@ -358,7 +439,7 @@ html.theme-aero {
   }
 
   /* ========================================================================
-     5. Email Reader & Compose Window (Aero Glass Window Frame)
+     6. Email Reader & Compose Window (Aero Glass Window Frame)
      ======================================================================== */
   .box {
     .email-title {
@@ -371,6 +452,7 @@ html.theme-aero {
       border: 1px solid #a6cef0;
       border-radius: 8px;
       padding: 14px 16px;
+      margin-bottom: 14px;
       box-shadow: 0 2px 8px rgba(22, 96, 158, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
@@ -383,13 +465,12 @@ html.theme-aero {
   }
 
   .write-box {
-    background: rgba(247, 252, 255, 0.96) !important;
+    background: #f7fcff !important;
     border: 1px solid #6eb0e4 !important;
     border-radius: 10px !important;
     box-shadow:
       0 14px 36px rgba(12, 68, 118, 0.28),
       0 0 0 1px rgba(255, 255, 255, 0.8) inset !important;
-    backdrop-filter: blur(16px);
 
     .title {
       background: var(--aero-glass-top) !important;
@@ -400,14 +481,14 @@ html.theme-aero {
   }
 
   /* ========================================================================
-     6. Settings & System Settings Cards
+     7. Settings & System Settings Cards
      ======================================================================== */
   .settings-page,
   .settings-container {
     background: transparent !important;
 
     .settings-card {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(238, 248, 255, 0.92) 100%) !important;
+      background: linear-gradient(180deg, #ffffff 0%, #eef8ff 100%) !important;
       border: 1px solid #9ec8ea !important;
       border-radius: 10px !important;
       box-shadow: var(--aero-panel-shadow) !important;
@@ -420,7 +501,7 @@ html.theme-aero {
   }
 
   /* ========================================================================
-     7. Login Page (Frutiger Aero Sky + Floating Glass Card)
+     8. Login Page (Frutiger Aero Sky + Floating Glass Card)
      ======================================================================== */
   #login-box {
     #background-wrap {
@@ -431,14 +512,13 @@ html.theme-aero {
     }
 
     .form-wrapper .container {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(232, 247, 255, 0.84) 100%) !important;
-      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(232, 247, 255, 0.9) 100%) !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
       border-radius: 14px !important;
       box-shadow:
         0 18px 42px rgba(10, 74, 128, 0.28),
         inset 0 1px 0 rgba(255, 255, 255, 0.96),
         inset 0 0 18px rgba(130, 212, 255, 0.25) !important;
-      backdrop-filter: blur(14px);
     }
 
     .form-title {
@@ -448,11 +528,9 @@ html.theme-aero {
   }
 
   /* ========================================================================
-     8. Element Plus Controls (Glossy Buttons, Recessed Glass Inputs, Dialogs)
+     9. Element Plus Controls (Glossy Buttons, Recessed Glass Inputs, Dialogs)
      ======================================================================== */
   .el-button--primary {
-    position: relative;
-    overflow: hidden;
     background: var(--aero-btn-blue) !important;
     border: 1px solid #0e6ab8 !important;
     border-radius: 5px;
@@ -478,7 +556,7 @@ html.theme-aero {
     }
   }
 
-  .el-button--default:not(.is-text):not(.is-link) {
+  .el-button--default:not(.is-text):not(.is-link):not(.mobile-search-button):not(.writer) {
     background: var(--aero-btn-silver) !important;
     border: 1px solid #8ebce0 !important;
     border-radius: 5px;
@@ -521,7 +599,7 @@ html.theme-aero {
   }
 
   .el-dialog {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(235, 247, 255, 0.96) 100%) !important;
+    background: linear-gradient(180deg, #ffffff 0%, #ebf7ff 100%) !important;
     border: 1px solid #6fb0e3;
     border-radius: 10px !important;
     box-shadow:
@@ -546,7 +624,7 @@ html.theme-aero {
   .el-popper.is-light,
   .el-dropdown-menu,
   .detail-dropdown {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.97) 0%, rgba(237, 248, 255, 0.96) 100%) !important;
+    background: linear-gradient(180deg, #ffffff 0%, #edf8ff 100%) !important;
     border: 1px solid #89bce4 !important;
     box-shadow: 0 8px 24px rgba(18, 86, 146, 0.2), inset 0 1px 0 #ffffff !important;
   }
@@ -560,13 +638,114 @@ html.theme-aero {
 
   .el-table {
     --el-table-header-bg-color: #e3f3ff;
-    --el-table-tr-bg-color: rgba(255, 255, 255, 0.92);
+    --el-table-tr-bg-color: rgba(255, 255, 255, 0.94);
     --el-table-row-hover-bg-color: #dff2ff;
     --el-table-border-color: #c2dff5;
   }
 
-  .theme-card {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(236, 248, 255, 0.92) 100%);
+  /* Glossy Frutiger Aero Switch (Settings & System Settings) */
+  .el-switch {
+    .el-switch__core {
+      background: linear-gradient(180deg, #cfe3f4 0%, #e4f1fb 48%, #c9e0f2 52%, #e6f3fc 100%) !important;
+      border: 1px solid #8eb8d9 !important;
+      box-shadow:
+        inset 0 1px 3px rgba(18, 72, 122, 0.24),
+        0 1px 0 rgba(255, 255, 255, 0.9);
+      overflow: hidden;
+
+      &::before {
+        content: "";
+        position: absolute;
+        left: 2px;
+        right: 2px;
+        top: 1px;
+        height: 44%;
+        border-radius: 999px;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.06) 100%);
+        pointer-events: none;
+      }
+
+      .el-switch__action {
+        background: radial-gradient(circle at 35% 28%, #ffffff 0%, #e6f4ff 68%, #b6d8f5 100%) !important;
+        border: 1px solid #7aaed6;
+        box-shadow:
+          0 1px 3px rgba(12, 62, 110, 0.32),
+          inset 0 1px 1px #ffffff;
+      }
+    }
+
+    &.is-checked .el-switch__core {
+      background: linear-gradient(180deg, #74e884 0%, #2bc458 48%, #159e40 52%, #39d474 100%) !important;
+      border-color: #138236 !important;
+      box-shadow:
+        0 0 6px rgba(45, 204, 102, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.72),
+        inset 0 -1px 2px rgba(10, 96, 38, 0.3);
+
+      .el-switch__action {
+        border-color: #168538;
+        box-shadow:
+          0 1px 4px rgba(8, 74, 30, 0.38),
+          inset 0 1px 1px #ffffff;
+      }
+    }
+  }
+
+  /* Glossy Checkbox */
+  .el-checkbox {
+    .el-checkbox__inner {
+      background: linear-gradient(180deg, #eff8ff 0%, #ffffff 100%);
+      border-color: #88bae0;
+      box-shadow: inset 0 1px 2px rgba(18, 80, 134, 0.14);
+    }
+
+    &.is-checked .el-checkbox__inner,
+    .el-checkbox__input.is-indeterminate .el-checkbox__inner {
+      background: var(--aero-btn-blue) !important;
+      border-color: #0e6ab8 !important;
+      box-shadow: 0 1px 3px rgba(18, 108, 182, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+  }
+
+  /* Analysis Dashboard Cards & Glossy Icon Badges */
+  .analysis {
+    .number-item,
+    .picture-item,
+    .picture-cs-item {
+      background: linear-gradient(180deg, #ffffff 0%, #edf8ff 100%) !important;
+      border: 1px solid #9ec8ea !important;
+      box-shadow: var(--aero-panel-shadow) !important;
+    }
+
+    .count-icon {
+      background: linear-gradient(180deg, #ffffff 0%, #d8f0ff 52%, #bde3ff 100%) !important;
+      border: 1px solid #7eb8e6 !important;
+      box-shadow:
+        0 2px 6px rgba(20, 96, 162, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95) !important;
+      color: #0e64b0 !important;
+    }
+  }
+
+  .theme-card,
+  .icon-pack-card {
+    background: linear-gradient(180deg, #ffffff 0%, #ecf8ff 100%);
     box-shadow: 0 2px 6px rgba(20, 88, 148, 0.1), inset 0 1px 0 #ffffff;
+  }
+
+  .icon-pack-preview {
+    background: linear-gradient(180deg, #f5fbff 0%, #def1ff 100%) !important;
+    border-color: #9ec8ea !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  }
+  .el-aside .el-menu-item svg,
+  .el-aside .compose-bar svg,
+  .header-actions .icon,
+  .email-search .search-placeholder svg,
+  .all-email-search .search-placeholder svg,
+  .account-box svg,
+  .email-row .email-status svg,
+  .analysis .count-icon svg {
+    filter: drop-shadow(0 1px 1.2px rgba(10, 56, 102, 0.22));
   }
 }

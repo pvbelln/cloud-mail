@@ -4,14 +4,14 @@
       <div class="title">
         <div class="title-left">
           <span class="title-text">
-            <Icon icon="hugeicons:quill-write-01" width="28" height="28"/>
+            <Icon :icon="themeIcon('hugeicons:quill-write-01')" width="28" height="28"/>
           </span>
           <span class="sender">{{ $t('sender') }}:</span>
           <span class="sender-name">{{ form.name }}</span>
           <span class="send-email"><{{ form.sendEmail }}></span>
         </div>
         <div @click="close" style="cursor: pointer;">
-          <Icon icon="material-symbols-light:close-rounded" width="22" height="22"/>
+          <Icon :icon="themeIcon('material-symbols-light:close-rounded')" width="22" height="22"/>
         </div>
       </div>
       <div class="container">
@@ -107,10 +107,10 @@
         <tinyEditor :def-value="defValue" ref="editor" @change="change" @focus="focusChange" />
         <div class="button-item">
           <div class="att-add" @click="chooseFile">
-            <Icon icon="iconamoon:attachment-fill" width="24" height="24"/>
+            <Icon :icon="themeIcon('iconamoon:attachment-fill')" width="24" height="24"/>
           </div>
           <div class="att-clear" @click="clearContent">
-            <Icon icon="icon-park-outline:clear-format" width="24" height="24 "/>
+            <Icon :icon="themeIcon('icon-park-outline:clear-format')" width="24" height="24 "/>
           </div>
           <div class="att-list">
             <div class="att-item" v-for="(item,index) in form.attachments" :key="index">
@@ -184,6 +184,9 @@ import dayjs from "dayjs";
 import {useI18n} from "vue-i18n";
 import router from "@/router/index.js";
 import {ElMessageBox} from "element-plus";
+import {useThemeIcon} from "@/utils/theme-icon.js";
+
+const themeIcon = useThemeIcon();
 
 defineExpose({
   open,

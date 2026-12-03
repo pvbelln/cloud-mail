@@ -1,7 +1,7 @@
 <template>
   <div ref="searchRef" class="email-search">
     <div class="search-placeholder" @click="openSearch">
-      <Icon icon="bytesize:search" width="20" height="20"/>
+      <Icon :icon="themeIcon('bytesize:search')" width="20" height="20"/>
       <span class="search-placeholder-text" :class="{ 'has-search-text': savedSearchSummary }" :title="savedSearchSummary">
         {{ savedSearchSummary || t('searchMail') }}
       </span>
@@ -14,7 +14,7 @@
       @click="openSearch"
     >
       <el-icon :size="20">
-        <Icon icon="bytesize:search"/>
+        <Icon :icon="themeIcon('bytesize:search')"/>
       </el-icon>
     </el-button>
     <Transition name="search-panel-fade" @after-enter="focusInputOnDesktop">
@@ -78,8 +78,10 @@
 import {computed, onBeforeUnmount, onMounted, ref, watch} from 'vue'
 import {Icon} from '@iconify/vue'
 import {useI18n} from 'vue-i18n'
+import {useThemeIcon} from '@/utils/theme-icon.js'
 
 const {t} = useI18n()
+const themeIcon = useThemeIcon()
 const emit = defineEmits(['search', 'reset'])
 const props = defineProps({
   store: {

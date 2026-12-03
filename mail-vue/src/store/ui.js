@@ -12,6 +12,7 @@ export const useUiStore = defineStore('ui', {
         key: 0,
         dark: false,
         theme: 'light',
+        iconPack: 'default',
         asideCount: {
             email: 0,
             send: 0,
@@ -29,9 +30,12 @@ export const useUiStore = defineStore('ui', {
         setTheme(nextTheme) {
             this.theme = nextTheme
             this.dark = nextTheme === 'dark'
+        },
+        setIconPack(nextPack) {
+            this.iconPack = nextPack
         }
     },
     persist: {
-        pick: ['accountShow', 'dark', 'theme'],
+        pick: ['accountShow', 'dark', 'theme', 'iconPack'],
     },
 })

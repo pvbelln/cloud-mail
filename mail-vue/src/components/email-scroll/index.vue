@@ -10,19 +10,19 @@
       </el-checkbox>
       <div class="header-left" :style="'padding-left:' + actionLeft">
 
-        <Icon class="icon reload" icon="ion:reload" width="18" height="18" @click="refresh"/>
+        <Icon class="icon reload" :icon="themeIcon('ion:reload')" width="18" height="18" @click="refresh"/>
         <slot name="first"></slot>
-        <Icon v-perm="'email:delete'" class="icon delete" icon="uiw:delete" width="16" height="16"
+        <Icon v-perm="'email:delete'" class="icon delete" :icon="themeIcon('uiw:delete')" width="16" height="16"
               v-if="getSelectedMailsIds().length > 0"
               @click="handleDelete"/>
-        <Icon v-perm="'email:delete'" class="icon delete" icon="fluent:mail-read-20-regular" width="21" height="21"
+        <Icon v-perm="'email:delete'" class="icon delete" :icon="themeIcon('fluent:mail-read-20-regular')" width="21" height="21"
               v-if="getSelectedMailsIds().length > 0 && showUnread"
               @click="handleRead"/>
       </div>
 
       <div class="header-right">
         <span class="email-count" v-if="total">{{ $t('emailCount', {total: total}) }}</span>
-        <Icon v-if="showAccountIcon" class="more-icon icon" width="16" height="16" icon="akar-icons:dot-grid-fill"
+        <Icon v-if="showAccountIcon" class="more-icon icon" width="16" height="16" :icon="themeIcon('akar-icons:dot-grid-fill')"
               @click="changeAccountShow"/>
       </div>
     </div>
@@ -50,8 +50,8 @@
                            :disabled="!item.checked && isSelectMax"
                            @click.stop></el-checkbox>
               <div @click.stop="starChange(item)" class="pc-star" v-if="showStar">
-                <Icon v-if="item.isStar" icon="fluent-color:star-16" width="20" height="20"/>
-                <Icon v-else icon="solar:star-line-duotone" width="18" height="18"/>
+                <Icon v-if="item.isStar" :icon="themeIcon('fluent-color:star-16')" width="20" height="20"/>
+                <Icon v-else :icon="themeIcon('solar:star-line-duotone')" width="18" height="18"/>
               </div>
               <div v-if="!showStar"></div>
               <div class="title" :class="accountShow ? 'title-column' : 'title-column'">
@@ -59,11 +59,11 @@
                 <div class="email-sender" :style=" (showStatus ? 'gap: 10px;' : '') + ((item.unread === EmailUnreadEnum.UNREAD && showUnread)  ? 'font-weight: bold' : '')">
                   <div class="email-status" v-if="showStatus">
                     <el-tooltip v-if="item.statusIcon" effect="dark" :content="item.statusIcon.content">
-                      <Icon :icon="item.statusIcon.icon" :style="`color: ${item.statusIcon.color}`" width="20" height="20"/>
+                      <Icon :icon="themeIcon(item.statusIcon.icon)" :style="`color: ${item.statusIcon.color}`" width="20" height="20"/>
                     </el-tooltip>
                     <div class="del-status" v-if="item.isDel && item.status !== 6">
                       <el-tooltip effect="dark" :content="item.isDelContent">
-                        <Icon class="icon" icon="mdi:email-remove" width="20" height="20"/>
+                        <Icon class="icon" :icon="themeIcon('mdi:email-remove')" width="20" height="20"/>
                       </el-tooltip>
                     </div>
                   </div>
@@ -74,7 +74,7 @@
                       <slot name="name" :email="item"><span v-html="item.nameHtml"></span></slot>
                     </span>
                     <span>
-                      <Icon v-if="item.isStar" icon="fluent-color:star-16" width="18" height="18"/>
+                      <Icon v-if="item.isStar" :icon="themeIcon('fluent-color:star-16')" width="18" height="18"/>
                     </span>
                   </span>
                   <span class="phone-time">{{ item.formatCreateTime }}</span>
@@ -95,13 +95,13 @@
                   <div class="user-info" v-if="showUserInfo">
                     <div class="user">
                       <span>
-                        <Icon icon="mynaui:user" width="20" height="20"/>
+                        <Icon :icon="themeIcon('mynaui:user')" width="20" height="20"/>
                       </span>
                       <span v-html="item.userEmailHtml"></span>
                     </div>
                     <div class="account">
                       <span>
-                        <Icon icon="mdi-light:email" width="20" height="20"/>
+                        <Icon :icon="themeIcon('mdi-light:email')" width="20" height="20"/>
                       </span>
                       <span v-html="item.accountEmailHtml"></span>
                     </div>
@@ -247,6 +247,9 @@ import {useI18n} from "vue-i18n";
 import {EmailUnreadEnum} from "@/enums/email-enum.js";
 import { UseVirtualList } from '@vueuse/components'
 import { useScroll } from '@vueuse/core'
+import { useThemeIcon } from '@/utils/theme-icon.js'
+
+const themeIcon = useThemeIcon()
 
 const props = defineProps({
   getEmailList: Function,

@@ -14,7 +14,9 @@
     if (uiStoreStr) {
       try {
         const uiStore = JSON.parse(uiStoreStr)
-        if (uiStore.theme === 'dark' || uiStore.theme === 'aero' || uiStore.theme === 'light') {
+        if (uiStore.theme === 'aero' || uiStore.theme === 'aero-new' || uiStore.theme === 'aero-classic') {
+          theme = 'aero'
+        } else if (uiStore.theme === 'dark' || uiStore.theme === 'light') {
           theme = uiStore.theme
         } else if (uiStore.dark) {
           theme = 'dark'

@@ -1,14 +1,14 @@
 <template>
   <div class="box">
     <div class="header-actions">
-      <Icon class="icon" icon="material-symbols-light:arrow-back-ios-new" width="20" height="20" @click="handleBack"/>
-      <Icon v-perm="'email:delete'" class="icon" icon="uiw:delete" width="16" height="16" @click="handleDelete"/>
+      <Icon class="icon" :icon="themeIcon('material-symbols-light:arrow-back-ios-new')" width="20" height="20" @click="handleBack"/>
+      <Icon v-perm="'email:delete'" class="icon" :icon="themeIcon('uiw:delete')" width="16" height="16" @click="handleDelete"/>
       <span class="star" v-if="emailStore.contentData.showStar">
-        <Icon class="icon" @click="changeStar" v-if="email.isStar" icon="fluent-color:star-16" width="20" height="20"/>
-        <Icon class="icon" @click="changeStar" v-else icon="solar:star-line-duotone" width="18.5" height="18.5"/>
+        <Icon class="icon" @click="changeStar" v-if="email.isStar" :icon="themeIcon('fluent-color:star-16')" width="20" height="20"/>
+        <Icon class="icon" @click="changeStar" v-else :icon="themeIcon('solar:star-line-duotone')" width="18.5" height="18.5"/>
       </span>
-      <Icon class="icon" v-if="emailStore.contentData.showReply" v-perm="'email:send'"  @click="openReply" icon="fluent-mdl2:reply" width="19" height="19" />
-      <Icon class="icon" v-if="emailStore.contentData.showReply" v-perm="'email:send'"  @click="openForward" icon="iconoir:arrow-up-right" width="20" height="20" />
+      <Icon class="icon" v-if="emailStore.contentData.showReply" v-perm="'email:send'"  @click="openReply" :icon="themeIcon('fluent-mdl2:reply')" width="19" height="19" />
+      <Icon class="icon" v-if="emailStore.contentData.showReply" v-perm="'email:send'"  @click="openForward" :icon="themeIcon('iconoir:arrow-up-right')" width="20" height="20" />
     </div>
     <div></div>
     <el-scrollbar class="scrollbar">
@@ -62,9 +62,9 @@
                 </div>
                 <div class="att-size">{{ formatBytes(att.size) }}</div>
                 <div class="opt-icon att-icon">
-                  <Icon v-if="isImage(att.filename)" icon="hugeicons:view" width="22" height="22" @click="showImage(att.key)"/>
+                  <Icon v-if="isImage(att.filename)" :icon="themeIcon('hugeicons:view')" width="22" height="22" @click="showImage(att.key)"/>
                   <a :href="cvtR2Url(att.key)" download>
-                    <Icon icon="system-uicons:push-down" width="22" height="22"/>
+                    <Icon :icon="themeIcon('system-uicons:push-down')" width="22" height="22"/>
                   </a>
                 </div>
               </div>
@@ -100,7 +100,9 @@ import {allEmailDelete} from "@/request/all-email.js";
 import {useUiStore} from "@/store/ui.js";
 import {useI18n} from "vue-i18n";
 import {EmailUnreadEnum} from "@/enums/email-enum.js";
+import {useThemeIcon} from "@/utils/theme-icon.js";
 const { t } = useI18n()
+const themeIcon = useThemeIcon()
 
 const uiStore = useUiStore();
 const settingStore = useSettingStore();

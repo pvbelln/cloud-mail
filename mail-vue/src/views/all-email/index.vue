@@ -20,7 +20,7 @@
 
     >
       <template #first>
-        <Icon class="icon" icon="fluent:broom-sparkle-16-regular" width="22" height="22" @click="openBathDelete"/>
+        <Icon class="icon" :icon="themeIcon('fluent:broom-sparkle-16-regular')" width="22" height="22" @click="openBathDelete"/>
       </template>
     </emailScroll>
     <el-dialog v-model="showBathDelete" :title="$t('clearEmail')" width="335"
@@ -52,6 +52,8 @@
 </template>
 
 <script setup>
+import {useThemeIcon} from "@/utils/theme-icon.js";
+const themeIcon = useThemeIcon();
 import {starAdd, starCancel} from "@/request/star.js";
 import emailScroll from "@/components/email-scroll/index.vue"
 import {defineOptions, reactive, ref, watch, onMounted, onBeforeUnmount} from "vue";

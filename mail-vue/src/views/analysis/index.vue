@@ -15,7 +15,7 @@
             </div>
             <div class="right">
               <div class="count-icon">
-                <Icon icon="hugeicons:mailbox-01" width="25" height="25"></Icon>
+                <Icon :icon="themeIcon('hugeicons:mailbox-01')" width="25" height="25"></Icon>
               </div>
             </div>
           </div>
@@ -34,7 +34,7 @@
             </div>
             <div class="right">
               <div class="count-icon">
-                <Icon icon="cil:send" width="25" height="25"></Icon>
+                <Icon :icon="themeIcon('cil:send')" width="25" height="25"></Icon>
               </div>
             </div>
           </div>
@@ -53,7 +53,7 @@
             </div>
             <div class="right">
               <div class="count-icon">
-                <Icon icon="lets-icons:e-mail" width="23" height="23"></Icon>
+                <Icon :icon="themeIcon('lets-icons:e-mail')" width="23" height="23"></Icon>
               </div>
             </div>
           </div>
@@ -72,7 +72,7 @@
             </div>
             <div class="right">
               <div class="count-icon">
-                <Icon icon="iconoir:user" width="25" height="25"></Icon>
+                <Icon :icon="themeIcon('iconoir:user')" width="25" height="25"></Icon>
               </div>
             </div>
           </div>
@@ -128,6 +128,10 @@ import {analysisEcharts} from "@/request/analysis.js";
 import {useUiStore} from "@/store/ui.js";
 import {debounce} from "lodash-es";
 import loading from "@/components/loading/index.vue";
+import {useThemeIcon} from "@/utils/theme-icon.js";
+import {isAeroTheme} from "@/utils/theme.js";
+
+const themeIcon = useThemeIcon();
 import {useRoute} from "vue-router";
 import {useI18n} from 'vue-i18n';
 
@@ -185,17 +189,34 @@ const emailColumnData = {
   daysData: []
 }
 
-const topic = computed(() => ({
-  color: uiStore.dark ? '#E5EAF3' : '#303133',
-  background: uiStore.dark ? '#141414' : '#FFFFFF',
-  borderColor: uiStore.dark ? '#141414' : '#FFFFFF',
-  scaleLineColor: uiStore.dark ? '#636466' : '#CDD0D6',
-  crossColor: uiStore.dark ? '#8D9095' : '#A8ABB2',
-  axisColor: uiStore.dark ? '#A3A6AD' : '#909399',
-  splitLineColor: uiStore.dark ? '#58585B' : '#D4D7DE',
-  gaugeSplitLine: uiStore.dark ? '#CFD3DC' : '#606266',
-  containerBackground: uiStore.dark ? '#6C6E72' : '#E6EBF8'
-}))
+const isAero = computed(() => isAeroTheme(uiStore.theme))
+
+const topic = computed(() => {
+  if (isAero.value) {
+    return {
+      color: '#14334d',
+      background: '#f8fcff',
+      borderColor: 'rgba(255, 255, 255, 0.92)',
+      scaleLineColor: '#c4e0f6',
+      crossColor: '#5ea4dc',
+      axisColor: '#6ca3d1',
+      splitLineColor: '#cfe5f7',
+      gaugeSplitLine: '#386f9e',
+      containerBackground: '#d5ebfc'
+    }
+  }
+  return {
+    color: uiStore.dark ? '#E5EAF3' : '#303133',
+    background: uiStore.dark ? '#141414' : '#FFFFFF',
+    borderColor: uiStore.dark ? '#141414' : '#FFFFFF',
+    scaleLineColor: uiStore.dark ? '#636466' : '#CDD0D6',
+    crossColor: uiStore.dark ? '#8D9095' : '#A8ABB2',
+    axisColor: uiStore.dark ? '#A3A6AD' : '#909399',
+    splitLineColor: uiStore.dark ? '#58585B' : '#D4D7DE',
+    gaugeSplitLine: uiStore.dark ? '#CFD3DC' : '#606266',
+    containerBackground: uiStore.dark ? '#6C6E72' : '#E6EBF8'
+  }
+})
 let daySendTotal = 0
 let leaveWidth = 0
 let senderPie = null
@@ -205,7 +226,7 @@ let sendGauge = null
 let first = true
 let boxKey = ref(0)
 let senderPieLeft = window.innerWidth < 500 ? `${window.innerWidth - 110}` : '72%'
-let analysisDark = uiStore.dark
+let analysisTheme = uiStore.theme
 
 onMounted(() => {
   const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -262,9 +283,9 @@ onActivated(() => {
     widthChange()
   } else if (!senderPie) {
     widthChange()
-  } else if (analysisDark !== uiStore.dark) {
+  } else if (analysisTheme !== uiStore.theme) {
     initPicture()
-    analysisDark = uiStore.dark
+    analysisTheme = uiStore.theme
   }
 })
 
@@ -277,9 +298,9 @@ window.onresize = () => {
   widthChange()
 }
 
-watch(() => uiStore.dark, () => {
+watch(() => uiStore.theme, () => {
   if (route.name !== 'analysis') return
-  analysisDark = uiStore.dark
+  analysisTheme = uiStore.theme
   initPicture()
 })
 
@@ -317,12 +338,97 @@ function truncateTextByWidth(text, maxWidth = 140) {
   return text;
 }
 
+function createAeroPieColors() {
+  const specs = [
+    ['#c4f0ff', '#2ea4f5', '#0c5aa8'],
+    ['#c6ffda', '#22c76b', '#0d7a3c'],
+    ['#fff6b8', '#f7b924', '#bd6c04'],
+    ['#ffd4c4', '#ff7b4d', '#bd3912'],
+    ['#d4f8ff', '#40c8eb', '#12769c'],
+    ['#eed8ff', '#a86bf5', '#5d2ca8']
+  ]
+  return specs.map(([hi, mid, dark]) => new echarts.graphic.RadialGradient(0.35, 0.28, 0.85, [
+    { offset: 0, color: hi },
+    { offset: 0.48, color: mid },
+    { offset: 1, color: dark }
+  ]))
+}
+
 function createSenderPie() {
 
   if (senderPie) {
     senderPie.dispose()
   }
   senderPie = echarts.init(document.querySelector(".sender-pie"))
+  const aero = isAero.value
+  const pieSeries = [
+    {
+      data: senderData.value,
+      name: '',
+      type: 'pie',
+      radius: ['40%', '65%'],
+      center: [senderPieLeft, '45%'],
+      avoidLabelOverlap: false,
+      itemStyle: aero
+        ? {
+            borderRadius: 7,
+            borderColor: 'rgba(255, 255, 255, 0.92)',
+            borderWidth: 2,
+            shadowBlur: 14,
+            shadowOffsetY: 6,
+            shadowColor: 'rgba(14, 78, 138, 0.28)'
+          }
+        : {
+            borderRadius: 4,
+            borderColor: topic.value.borderColor,
+            borderWidth: 2
+          },
+      label: {
+        show: false,
+        position: 'outside', // 标签显示在外部
+        formatter: '{d}%',  // 显示名称和占比
+        color: '#333',
+        fontSize: 14  // 设置字体大小
+      },
+      emphasis: {
+        scale: true,
+        scaleSize: aero ? 8 : 5,
+        itemStyle: aero ? { shadowBlur: 20, shadowColor: 'rgba(16, 108, 192, 0.42)' } : {},
+        label: {
+          show: false,
+          fontSize: 40,
+          fontWeight: 'bold'
+        }
+      },
+      labelLine: {
+        show: true
+      },
+      color: aero ? createAeroPieColors() : ['#3CB2FF', '#13DEB9', '#FBBF24', '#FF7F50', '#BAE6FD', '#C084FC']
+    }
+  ]
+
+  if (aero) {
+    pieSeries.push({
+      type: 'pie',
+      silent: true,
+      tooltip: { show: false },
+      radius: ['42%', '63%'],
+      center: [senderPieLeft, '45%'],
+      label: { show: false },
+      data: [{
+        value: 1,
+        itemStyle: {
+          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+            { offset: 0, color: 'rgba(255, 255, 255, 0.48)' },
+            { offset: 0.46, color: 'rgba(255, 255, 255, 0.08)' },
+            { offset: 0.5, color: 'rgba(255, 255, 255, 0)' },
+            { offset: 1, color: 'rgba(10, 62, 118, 0.12)' }
+          ])
+        }
+      }]
+    })
+  }
+
   let option = {
     tooltip: {
       trigger: 'item',
@@ -330,6 +436,8 @@ function createSenderPie() {
         color: topic.value.color
       },
       backgroundColor: topic.value.background,
+      borderColor: aero ? '#89bce4' : undefined,
+      borderWidth: aero ? 1 : 0,
       formatter: params => {
         return `${params.marker} ${params.name}： ${params.value} (${params.percent}%)`;
       }
@@ -346,39 +454,7 @@ function createSenderPie() {
         return truncateTextByWidth(name)
       }
     },
-    series: [
-      {
-        data: senderData.value,
-        name: '',
-        type: 'pie',
-        radius: ['40%', '65%'],
-        center: [senderPieLeft, '45%'],
-        avoidLabelOverlap: false,
-        itemStyle: {
-          borderRadius: 4,
-          borderColor: topic.value.borderColor,
-          borderWidth: 2
-        },
-        label: {
-          show: false,
-          position: 'outside', // 标签显示在外部
-          formatter: '{d}%',  // 显示名称和占比
-          color: '#333',
-          fontSize: 14  // 设置字体大小
-        },
-        emphasis: {
-          label: {
-            show: false,
-            fontSize: 40,
-            fontWeight: 'bold'
-          }
-        },
-        labelLine: {
-          show: true
-        },
-        color: ['#3CB2FF', '#13DEB9', '#FBBF24', '#FF7F50', '#BAE6FD', '#C084FC'] // 添加符合主题的配色
-      }
-    ]
+    series: pieSeries
   }
   senderPie.setOption(option)
 }
@@ -497,26 +573,57 @@ function createIncreaseLine() {
     },
     series: [
       {
-
         data: userLineData.sdata,
         type: 'line',
-        smooth: 0.1,
-        symbol: 'none',
-        lineStyle: {
-          color: '#1D84FF',
-          width: 2.5
-        },
-        areaStyle: {
-          color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-            {
-              offset: 0,
-              color: 'rgba(29, 132, 255, 0.3)'
-            },
-            {
-              offset: 1,
-              color: 'rgba(29, 132, 255, 0.03)'
+        smooth: isAero.value ? 0.35 : 0.1,
+        symbol: isAero.value ? 'circle' : 'none',
+        symbolSize: isAero.value ? 9 : 4,
+        itemStyle: isAero.value
+          ? {
+              color: new echarts.graphic.RadialGradient(0.35, 0.3, 0.75, [
+                { offset: 0, color: '#ffffff' },
+                { offset: 0.45, color: '#45b7ff' },
+                { offset: 1, color: '#0d62b5' }
+              ]),
+              borderColor: '#ffffff',
+              borderWidth: 2,
+              shadowBlur: 8,
+              shadowColor: 'rgba(18, 118, 212, 0.48)'
             }
-          ])
+          : {},
+        lineStyle: isAero.value
+          ? {
+              width: 3.5,
+              color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                { offset: 0, color: '#1a8fe3' },
+                { offset: 0.55, color: '#27c4e8' },
+                { offset: 1, color: '#24c46a' }
+              ]),
+              shadowBlur: 10,
+              shadowOffsetY: 4,
+              shadowColor: 'rgba(24, 134, 218, 0.38)'
+            }
+          : {
+              color: '#1D84FF',
+              width: 2.5
+            },
+        areaStyle: {
+          color: isAero.value
+            ? new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: 'rgba(54, 178, 255, 0.52)' },
+                { offset: 0.55, color: 'rgba(78, 224, 192, 0.24)' },
+                { offset: 1, color: 'rgba(255, 255, 255, 0.04)' }
+              ])
+            : new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                {
+                  offset: 0,
+                  color: 'rgba(29, 132, 255, 0.3)'
+                },
+                {
+                  offset: 1,
+                  color: 'rgba(29, 132, 255, 0.03)'
+                }
+              ])
         },
         color: ['#1D84FF'],
       }
@@ -620,14 +727,34 @@ function createEmailColumnChart() {
         barMaxWidth: 30,
         emphasis: {
           itemStyle: {
-            shadowBlur: 10,
-            shadowColor: 'rgba(0,0,0,0.3)',
+            shadowBlur: 14,
+            shadowColor: isAero.value ? 'rgba(16, 108, 192, 0.42)' : 'rgba(0,0,0,0.3)',
           }
         },
-        data: emailColumnData.receiveData,
-        itemStyle: {
-          color: '#3CB2FF',
-        }
+        data: isAero.value
+          ? emailColumnData.receiveData.map((val, idx) => ({
+              value: val,
+              itemStyle: {
+                borderRadius: (emailColumnData.sendData[idx] || 0) > 0 ? [0, 0, 2, 2] : [6, 6, 2, 2]
+              }
+            }))
+          : emailColumnData.receiveData,
+        itemStyle: isAero.value
+          ? {
+              borderWidth: 0,
+              shadowBlur: 10,
+              shadowOffsetY: 4,
+              shadowColor: 'rgba(15, 86, 152, 0.24)',
+              color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                { offset: 0, color: '#1478d4' },
+                { offset: 0.28, color: '#8ae0ff' },
+                { offset: 0.55, color: '#279ef2' },
+                { offset: 1, color: '#0c5aa8' }
+              ])
+            }
+          : {
+              color: '#3CB2FF',
+            }
       },
       {
         name: t('emailSent'),
@@ -635,14 +762,28 @@ function createEmailColumnChart() {
         stack: 'total', // 堆叠组标识（必须相同）
         emphasis: {
           itemStyle: {
-            shadowBlur: 10,
-            shadowColor: 'rgba(0,0,0,0.3)'
+            shadowBlur: 14,
+            shadowColor: isAero.value ? 'rgba(18, 148, 78, 0.42)' : 'rgba(0,0,0,0.3)'
           }
         },
         data: emailColumnData.sendData,
-        itemStyle: {
-          color: '#13deb9',
-        }
+        itemStyle: isAero.value
+          ? {
+              borderRadius: [6, 6, 0, 0],
+              borderWidth: 0,
+              shadowBlur: 8,
+              shadowOffsetY: 2,
+              shadowColor: 'rgba(16, 126, 62, 0.2)',
+              color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                { offset: 0, color: '#169c46' },
+                { offset: 0.28, color: '#a8ffba' },
+                { offset: 0.55, color: '#28c76a' },
+                { offset: 1, color: '#0e7838' }
+              ])
+            }
+          : {
+              color: '#13deb9',
+            }
       }
     ]
   };
@@ -655,64 +796,115 @@ function createSendGauge() {
     sendGauge.dispose()
   }
   sendGauge = echarts.init(document.querySelector(".send-count"));
+  const aero = isAero.value
   let option = {
     tooltip: {
       textStyle: {
         color: topic.value.color
       },
-      backgroundColor: topic.value.background
+      backgroundColor: topic.value.background,
+      borderColor: aero ? '#89bce4' : undefined,
+      borderWidth: aero ? 1 : 0
     },
     series: [{
       name: t('sentToday'),
       type: 'gauge',
       max: daySendTotal >= 1000 ? 10000 : daySendTotal >= 100 ? 1000 : 100,
-      // 进度条颜色（新增）
       progress: {
         show: true,
         roundCap: true,
-        itemStyle: {
-          color: '#3CB2FF'
-        }
+        width: aero ? 14 : 10,
+        itemStyle: aero
+          ? {
+              color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                { offset: 0, color: '#6fd3ff' },
+                { offset: 0.45, color: '#1b91e8' },
+                { offset: 1, color: '#27c768' }
+              ]),
+              shadowBlur: 10,
+              shadowColor: 'rgba(26, 148, 232, 0.45)'
+            }
+          : {
+              color: '#3CB2FF'
+            }
       },
-      // 指针颜色（新增）
       pointer: {
-        itemStyle: {
-          color: '#3CB2FF'
-        }
+        width: aero ? 7 : 6,
+        itemStyle: aero
+          ? {
+              color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: '#9ee4ff' },
+                { offset: 0.48, color: '#1c8fe3' },
+                { offset: 1, color: '#0b4e96' }
+              ]),
+              borderColor: '#ffffff',
+              borderWidth: 1,
+              shadowBlur: 8,
+              shadowOffsetY: 3,
+              shadowColor: 'rgba(12, 68, 124, 0.38)'
+            }
+          : {
+              color: '#3CB2FF'
+            }
       },
+      anchor: aero
+        ? {
+            show: true,
+            showAbove: true,
+            size: 16,
+            itemStyle: {
+              color: new echarts.graphic.RadialGradient(0.35, 0.3, 0.75, [
+                { offset: 0, color: '#ffffff' },
+                { offset: 0.55, color: '#cceaff' },
+                { offset: 1, color: '#569dd6' }
+              ]),
+              borderWidth: 2,
+              borderColor: '#1a8fe3',
+              shadowBlur: 6,
+              shadowColor: 'rgba(14, 78, 138, 0.35)'
+            }
+          }
+        : undefined,
       axisLabel: {
         color: topic.value.gaugeSplitLine,
       },
-      // 轴线背景色（新增）
       axisLine: {
         roundCap: true,
         lineStyle: {
-          color: [[1, topic.value.containerBackground]]
+          width: aero ? 14 : 10,
+          color: aero
+            ? [[1, new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                { offset: 0, color: '#e8f5ff' },
+                { offset: 0.5, color: '#c4e2fa' },
+                { offset: 1, color: '#e4f3ff' }
+              ])]]
+            : [[1, topic.value.containerBackground]],
+          shadowBlur: aero ? 6 : 0,
+          shadowColor: aero ? 'rgba(18, 86, 148, 0.18)' : 'transparent'
         }
       },
       splitLine: {
         lineStyle: {
-          color: topic.value.gaugeSplitLine, // 大刻度线颜色
+          color: topic.value.gaugeSplitLine,
         }
       },
-      // 刻度颜色（新增）
       axisTick: {
         lineStyle: {
           color: topic.value.axisColor
         }
       },
-      // 中心文字颜色（新增）
       detail: {
         valueAnimation: true,
         formatter: '{value}',
-        color: topic.value.color // 黑色文字
+        color: topic.value.color,
+        textShadowColor: aero ? 'rgba(255, 255, 255, 0.9)' : 'transparent',
+        textShadowBlur: aero ? 4 : 0
       },
       data: [{
         value: daySendTotal,
         name: t('total'),
-        // 名称标签颜色（新增）
         title: {
-          color: topic.value.color  // 灰色标签
+          color: topic.value.color
         }
       }]
     }],

@@ -1,6 +1,13 @@
 export const VALID_THEMES = ['light', 'dark', 'aero']
 
+export function isAeroTheme(theme) {
+  return theme === 'aero' || theme === 'aero-new' || theme === 'aero-classic'
+}
+
 export function normalizeTheme(theme, dark = false) {
+  if (isAeroTheme(theme)) {
+    return 'aero'
+  }
   if (VALID_THEMES.includes(theme)) {
     return theme
   }
@@ -23,6 +30,7 @@ export function applyThemeToDocument(theme) {
 
   root.classList.toggle('dark', normalized === 'dark')
   root.classList.toggle('theme-aero', normalized === 'aero')
+  root.classList.remove('theme-aero-new', 'theme-aero-classic')
 
   const isMobile = !window.matchMedia('(pointer: fine) and (hover: hover)').matches
   document.getElementById('theme-color-meta')?.setAttribute(
