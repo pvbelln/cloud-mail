@@ -129,7 +129,7 @@ import {useUiStore} from "@/store/ui.js";
 import {debounce} from "lodash-es";
 import loading from "@/components/loading/index.vue";
 import {useThemeIcon} from "@/utils/theme-icon.js";
-import {isAeroTheme} from "@/utils/theme.js";
+import {isAeroTheme, isLiquidGlassTheme} from "@/utils/theme.js";
 
 const themeIcon = useThemeIcon();
 import {useRoute} from "vue-router";
@@ -190,6 +190,7 @@ const emailColumnData = {
 }
 
 const isAero = computed(() => isAeroTheme(uiStore.theme))
+const isGlass = computed(() => isLiquidGlassTheme(uiStore.theme))
 
 const topic = computed(() => {
   if (isAero.value) {
@@ -203,6 +204,19 @@ const topic = computed(() => {
       splitLineColor: '#cfe5f7',
       gaugeSplitLine: '#386f9e',
       containerBackground: '#d5ebfc'
+    }
+  }
+  if (isGlass.value) {
+    return {
+      color: '#111827',
+      background: 'rgba(255, 255, 255, 0.92)',
+      borderColor: 'rgba(255, 255, 255, 0.95)',
+      scaleLineColor: 'rgba(15, 23, 42, 0.08)',
+      crossColor: 'rgba(0, 122, 255, 0.45)',
+      axisColor: 'rgba(15, 23, 42, 0.2)',
+      splitLineColor: 'rgba(15, 23, 42, 0.06)',
+      gaugeSplitLine: '#4b5563',
+      containerBackground: 'rgba(15, 23, 42, 0.08)'
     }
   }
   return {
@@ -361,6 +375,7 @@ function createSenderPie() {
   }
   senderPie = echarts.init(document.querySelector(".sender-pie"))
   const aero = isAero.value
+  const glass = isGlass.value
   const pieSeries = [
     {
       data: senderData.value,
@@ -378,11 +393,20 @@ function createSenderPie() {
             shadowOffsetY: 6,
             shadowColor: 'rgba(14, 78, 138, 0.28)'
           }
-        : {
-            borderRadius: 4,
-            borderColor: topic.value.borderColor,
-            borderWidth: 2
-          },
+        : glass
+          ? {
+              borderRadius: 10,
+              borderColor: 'rgba(255, 255, 255, 0.92)',
+              borderWidth: 2.5,
+              shadowBlur: 16,
+              shadowOffsetY: 6,
+              shadowColor: 'rgba(15, 23, 42, 0.12)'
+            }
+          : {
+              borderRadius: 4,
+              borderColor: topic.value.borderColor,
+              borderWidth: 2
+            },
       label: {
         show: false,
         position: 'outside', // 标签显示在外部
@@ -392,8 +416,12 @@ function createSenderPie() {
       },
       emphasis: {
         scale: true,
-        scaleSize: aero ? 8 : 5,
-        itemStyle: aero ? { shadowBlur: 20, shadowColor: 'rgba(16, 108, 192, 0.42)' } : {},
+        scaleSize: aero || glass ? 8 : 5,
+        itemStyle: aero
+          ? { shadowBlur: 20, shadowColor: 'rgba(16, 108, 192, 0.42)' }
+          : glass
+            ? { shadowBlur: 22, shadowColor: 'rgba(0, 122, 255, 0.24)' }
+            : {},
         label: {
           show: false,
           fontSize: 40,
@@ -403,7 +431,11 @@ function createSenderPie() {
       labelLine: {
         show: true
       },
-      color: aero ? createAeroPieColors() : ['#3CB2FF', '#13DEB9', '#FBBF24', '#FF7F50', '#BAE6FD', '#C084FC']
+      color: aero
+        ? createAeroPieColors()
+        : glass
+          ? ['rgba(0, 122, 255, 0.82)', 'rgba(52, 199, 89, 0.82)', 'rgba(88, 86, 214, 0.8)', 'rgba(48, 176, 199, 0.82)', 'rgba(255, 149, 0, 0.82)', 'rgba(255, 45, 85, 0.78)']
+          : ['#3CB2FF', '#13DEB9', '#FBBF24', '#FF7F50', '#BAE6FD', '#C084FC']
     }
   ]
 
@@ -575,9 +607,9 @@ function createIncreaseLine() {
       {
         data: userLineData.sdata,
         type: 'line',
-        smooth: isAero.value ? 0.35 : 0.1,
-        symbol: isAero.value ? 'circle' : 'none',
-        symbolSize: isAero.value ? 9 : 4,
+        smooth: isAero.value || isGlass.value ? 0.38 : 0.1,
+        symbol: isAero.value || isGlass.value ? 'circle' : 'none',
+        symbolSize: isAero.value ? 9 : isGlass.value ? 7 : 4,
         itemStyle: isAero.value
           ? {
               color: new echarts.graphic.RadialGradient(0.35, 0.3, 0.75, [
@@ -590,7 +622,15 @@ function createIncreaseLine() {
               shadowBlur: 8,
               shadowColor: 'rgba(18, 118, 212, 0.48)'
             }
-          : {},
+          : isGlass.value
+            ? {
+                color: '#007aff',
+                borderColor: '#ffffff',
+                borderWidth: 2,
+                shadowBlur: 8,
+                shadowColor: 'rgba(0, 122, 255, 0.35)'
+              }
+            : {},
         lineStyle: isAero.value
           ? {
               width: 3.5,
@@ -603,10 +643,21 @@ function createIncreaseLine() {
               shadowOffsetY: 4,
               shadowColor: 'rgba(24, 134, 218, 0.38)'
             }
-          : {
-              color: '#1D84FF',
-              width: 2.5
-            },
+          : isGlass.value
+            ? {
+                width: 3,
+                color: new echarts.graphic.LinearGradient(0, 0, 1, 0, [
+                  { offset: 0, color: '#007aff' },
+                  { offset: 1, color: '#5856d6' }
+                ]),
+                shadowBlur: 10,
+                shadowOffsetY: 4,
+                shadowColor: 'rgba(0, 122, 255, 0.28)'
+              }
+            : {
+                color: '#1D84FF',
+                width: 2.5
+              },
         areaStyle: {
           color: isAero.value
             ? new echarts.graphic.LinearGradient(0, 0, 0, 1, [
@@ -614,18 +665,24 @@ function createIncreaseLine() {
                 { offset: 0.55, color: 'rgba(78, 224, 192, 0.24)' },
                 { offset: 1, color: 'rgba(255, 255, 255, 0.04)' }
               ])
-            : new echarts.graphic.LinearGradient(0, 0, 0, 1, [
-                {
-                  offset: 0,
-                  color: 'rgba(29, 132, 255, 0.3)'
-                },
-                {
-                  offset: 1,
-                  color: 'rgba(29, 132, 255, 0.03)'
-                }
-              ])
+            : isGlass.value
+              ? new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: 'rgba(0, 122, 255, 0.28)' },
+                  { offset: 0.65, color: 'rgba(88, 86, 214, 0.1)' },
+                  { offset: 1, color: 'rgba(255, 255, 255, 0)' }
+                ])
+              : new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  {
+                    offset: 0,
+                    color: 'rgba(29, 132, 255, 0.3)'
+                  },
+                  {
+                    offset: 1,
+                    color: 'rgba(29, 132, 255, 0.03)'
+                  }
+                ])
         },
-        color: ['#1D84FF'],
+        color: [isGlass.value ? '#007aff' : '#1D84FF'],
       }
     ]
   };
@@ -731,11 +788,11 @@ function createEmailColumnChart() {
             shadowColor: isAero.value ? 'rgba(16, 108, 192, 0.42)' : 'rgba(0,0,0,0.3)',
           }
         },
-        data: isAero.value
+        data: isAero.value || isGlass.value
           ? emailColumnData.receiveData.map((val, idx) => ({
               value: val,
               itemStyle: {
-                borderRadius: (emailColumnData.sendData[idx] || 0) > 0 ? [0, 0, 2, 2] : [6, 6, 2, 2]
+                borderRadius: (emailColumnData.sendData[idx] || 0) > 0 ? [0, 0, 4, 4] : [8, 8, 4, 4]
               }
             }))
           : emailColumnData.receiveData,
@@ -752,9 +809,20 @@ function createEmailColumnChart() {
                 { offset: 1, color: '#0c5aa8' }
               ])
             }
-          : {
-              color: '#3CB2FF',
-            }
+          : isGlass.value
+            ? {
+                borderWidth: 0,
+                shadowBlur: 10,
+                shadowOffsetY: 4,
+                shadowColor: 'rgba(0, 122, 255, 0.16)',
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: 'rgba(10, 132, 255, 0.86)' },
+                  { offset: 1, color: 'rgba(88, 86, 214, 0.74)' }
+                ])
+              }
+            : {
+                color: '#3CB2FF',
+              }
       },
       {
         name: t('emailSent'),
@@ -781,9 +849,21 @@ function createEmailColumnChart() {
                 { offset: 1, color: '#0e7838' }
               ])
             }
-          : {
-              color: '#13deb9',
-            }
+          : isGlass.value
+            ? {
+                borderRadius: [8, 8, 0, 0],
+                borderWidth: 0,
+                shadowBlur: 8,
+                shadowOffsetY: 2,
+                shadowColor: 'rgba(48, 209, 88, 0.16)',
+                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [
+                  { offset: 0, color: 'rgba(52, 199, 89, 0.86)' },
+                  { offset: 1, color: 'rgba(48, 176, 199, 0.78)' }
+                ])
+              }
+            : {
+                color: '#13deb9',
+              }
       }
     ]
   };

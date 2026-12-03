@@ -1,7 +1,11 @@
-export const VALID_THEMES = ['light', 'dark', 'aero']
+export const VALID_THEMES = ['light', 'dark', 'aero', 'liquid-glass']
 
 export function isAeroTheme(theme) {
   return theme === 'aero' || theme === 'aero-new' || theme === 'aero-classic'
+}
+
+export function isLiquidGlassTheme(theme) {
+  return theme === 'liquid-glass'
 }
 
 export function normalizeTheme(theme, dark = false) {
@@ -21,6 +25,9 @@ export function getThemeMetaColor(theme, isMobile) {
   if (theme === 'aero') {
     return isMobile ? '#2788dc' : '#cbe8ff'
   }
+  if (theme === 'liquid-glass') {
+    return isMobile ? '#eaf2ff' : '#eef4ff'
+  }
   return isMobile ? '#191A23' : '#F1F1F1'
 }
 
@@ -30,6 +37,7 @@ export function applyThemeToDocument(theme) {
 
   root.classList.toggle('dark', normalized === 'dark')
   root.classList.toggle('theme-aero', normalized === 'aero')
+  root.classList.toggle('theme-liquid-glass', normalized === 'liquid-glass')
   root.classList.remove('theme-aero-new', 'theme-aero-classic')
 
   const isMobile = !window.matchMedia('(pointer: fine) and (hover: hover)').matches

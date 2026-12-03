@@ -1,0 +1,610 @@
+/* ==========================================================================
+   Apple-Inspired Liquid Glass Theme (Modern Translucent Optical Glass)
+   Scoped strictly under html.theme-liquid-glass.
+   ========================================================================== */
+
+html.theme-liquid-glass {
+  /* Core Element Plus & App palette */
+  --el-color-primary: #007aff;
+  --el-color-primary-dark-2: #005ec4;
+  --el-color-primary-light-3: #3b99ff;
+  --el-color-primary-light-5: #70b5ff;
+  --el-color-primary-light-7: #a8d2ff;
+  --el-color-primary-light-8: #c7e2ff;
+  --el-color-primary-light-9: #eaf4ff;
+
+  --el-bg-color: rgba(255, 255, 255, 0.66);
+  --el-bg-color-page: #eef3fb;
+  --el-bg-color-overlay: rgba(255, 255, 255, 0.92);
+  --el-fill-color-blank: rgba(255, 255, 255, 0.78);
+  --el-fill-color-light: rgba(255, 255, 255, 0.56);
+  --el-fill-color-lighter: rgba(255, 255, 255, 0.44);
+  --el-border-color: rgba(15, 23, 42, 0.1);
+  --el-border-color-light: rgba(15, 23, 42, 0.08);
+  --el-border-color-lighter: rgba(15, 23, 42, 0.06);
+  --el-text-color-primary: #111827;
+  --el-text-color-regular: #374151;
+  --el-text-color-secondary: #6b7280;
+
+  /* App semantic variables */
+  --extra-light-fill: rgba(255, 255, 255, 0.52);
+  --settings-page-background: transparent;
+  --light-ill: rgba(255, 255, 255, 0.62);
+  --light-border: rgba(255, 255, 255, 0.78);
+  --header-actions-border: inset 0 -1px 0 0 rgba(15, 23, 42, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.85);
+  --aside-backgound: linear-gradient(180deg, rgba(255, 255, 255, 0.68) 0%, rgba(246, 249, 255, 0.58) 55%, rgba(242, 248, 255, 0.64) 100%);
+  --aside-menu-active-background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(245, 250, 255, 0.86) 100%);
+  --loadding-background: rgba(245, 248, 255, 0.75);
+  --dark-border: rgba(15, 23, 42, 0.14);
+  --base-fill: rgba(255, 255, 255, 0.56);
+  --regular-text-color: #4b5563;
+  --light-border-color: rgba(15, 23, 42, 0.08);
+  --aside-right-border: 1px 0 24px rgba(15, 23, 42, 0.06), inset -1px 0 0 rgba(255, 255, 255, 0.85);
+  --choose-account-background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(235, 245, 255, 0.92) 100%);
+  --email-scroll-content-color: #6b7280;
+  --search-hit-background: rgba(255, 214, 10, 0.36);
+  --email-hover-background: rgba(255, 255, 255, 0.86);
+  --email-right-click-background: rgba(0, 122, 255, 0.08);
+  --login-border: 1px solid rgba(255, 255, 255, 0.85);
+  --form-desc-color: #4b5563;
+  --login-switch-color: #007aff;
+  --scrollbar-track-color: rgba(100, 116, 139, 0.35);
+  --base-border-color: rgba(15, 23, 42, 0.11);
+  --secondary-text-color: #6b7280;
+  --message-block-color: rgba(255, 255, 255, 0.35);
+
+  /* Liquid Glass tokens */
+  --lg-border-spec: rgba(255, 255, 255, 0.82);
+  --lg-shadow-soft: 0 8px 30px rgba(15, 23, 42, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --lg-shadow-float: 0 18px 46px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --lg-pill-primary: linear-gradient(135deg, rgba(10, 132, 255, 0.92) 0%, rgba(0, 112, 243, 0.94) 55%, rgba(56, 107, 246, 0.92) 100%);
+
+  /* Apple SF Pro modern system typography + soft luminous mesh background */
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Helvetica Neue", "Microsoft YaHei", sans-serif;
+    background:
+      radial-gradient(ellipse 62% 52% at 10% 8%, rgba(125, 185, 255, 0.36) 0%, rgba(125, 185, 255, 0) 65%),
+      radial-gradient(ellipse 56% 50% at 90% 14%, rgba(206, 168, 255, 0.32) 0%, rgba(206, 168, 255, 0) 64%),
+      radial-gradient(ellipse 54% 52% at 84% 90%, rgba(110, 231, 224, 0.3) 0%, rgba(110, 231, 224, 0) 64%),
+      radial-gradient(ellipse 46% 44% at 24% 88%, rgba(255, 198, 224, 0.24) 0%, rgba(255, 198, 224, 0) 64%),
+      linear-gradient(135deg, #f1f5fe 0%, #f8f4ff 48%, #edf9fc 100%);
+    color: var(--el-text-color-primary);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ========================================================================
+     1. Main Shell & Top Header
+        (No backdrop-filter on .el-header / .el-aside / .write-box to prevent
+         stacking context trapping of popovers & dropdowns)
+     ======================================================================== */
+  .layout,
+  .main-container {
+    background: transparent !important;
+  }
+
+  .el-header {
+    position: relative;
+    z-index: 30;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(255, 255, 255, 0.68) 100%) !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.82) !important;
+    box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05), inset 0 -1px 0 rgba(15, 23, 42, 0.06);
+  }
+
+  .header {
+    .breadcrumb-item {
+      color: #111827;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .writer {
+      background: var(--lg-pill-primary) !important;
+      border: 1px solid rgba(255, 255, 255, 0.45) !important;
+      color: #ffffff !important;
+      border-radius: 999px !important;
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    }
+
+    .avatar {
+      padding: 3px 8px 3px 3px;
+      margin-right: 10px;
+      gap: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.07), inset 0 1px 0 #ffffff;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.92);
+        box-shadow: 0 6px 18px rgba(0, 122, 255, 0.14), inset 0 1px 0 #ffffff;
+      }
+
+      .avatar-text {
+        border-radius: 50% !important;
+        background: var(--lg-pill-primary) !important;
+        color: #ffffff !important;
+        border: 1px solid rgba(255, 255, 255, 0.65) !important;
+        box-shadow: 0 2px 6px rgba(0, 122, 255, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      }
+
+      .setting-icon {
+        color: #4b5563;
+        margin-right: 0 !important;
+        bottom: auto !important;
+      }
+    }
+  }
+
+  .user-details {
+    .details-avatar {
+      border-radius: 50% !important;
+      background: var(--lg-pill-primary) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.7) !important;
+      box-shadow: 0 6px 16px rgba(0, 122, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    }
+  }
+
+  /* ========================================================================
+     2. Liquid Glass Search Pill & Floating Search Panel
+     ======================================================================== */
+  .email-search,
+  .all-email-search {
+    z-index: 40;
+
+    .search-placeholder {
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.68) !important;
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
+      color: #6b7280;
+      transition: all 0.2s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.88) !important;
+        box-shadow: 0 4px 16px rgba(0, 122, 255, 0.1), inset 0 1px 0 #ffffff;
+      }
+    }
+
+    .search-panel-shell {
+      z-index: 1200;
+      background: transparent !important;
+    }
+
+    .search-panel {
+      background: rgba(255, 255, 255, 0.84) !important;
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      border-radius: 18px !important;
+      box-shadow: var(--lg-shadow-float) !important;
+
+      .el-card__body {
+        background: transparent !important;
+      }
+    }
+
+    .search-input .el-input__wrapper,
+    .search-input .el-input__wrapper:hover,
+    .search-input .el-input__wrapper.is-focus {
+      background: transparent !important;
+      box-shadow: none !important;
+    }
+
+    .search-options .el-radio-button__inner {
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(15, 23, 42, 0.09) !important;
+      color: #374151;
+      transition: all 0.18s ease;
+    }
+
+    .search-options .el-radio-button.is-active .el-radio-button__inner {
+      background: var(--lg-pill-primary) !important;
+      border-color: transparent !important;
+      color: #ffffff !important;
+      box-shadow: 0 4px 12px rgba(0, 122, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.45) !important;
+    }
+  }
+
+  /* ========================================================================
+     3. Floating Translucent Sidebar
+     ======================================================================== */
+  .el-aside {
+    border-right: 1px solid rgba(255, 255, 255, 0.78);
+
+    .el-scrollbar__wrap--hidden-default,
+    .el-scrollbar__wrap {
+      background: var(--aside-backgound) !important;
+    }
+
+    .title {
+      color: #111827 !important;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.56);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04), inset 0 1px 0 #ffffff;
+    }
+
+    .compose-bar {
+      position: relative;
+      overflow: hidden;
+      background: var(--lg-pill-primary) !important;
+      border: 1px solid rgba(255, 255, 255, 0.48) !important;
+      border-radius: 999px !important;
+      color: #ffffff !important;
+      font-weight: 600;
+      box-shadow:
+        0 8px 20px rgba(0, 122, 255, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease;
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow:
+          0 10px 26px rgba(0, 122, 255, 0.36),
+          inset 0 1px 0 rgba(255, 255, 255, 0.72);
+      }
+
+      &:active {
+        transform: scale(0.985);
+      }
+    }
+
+    .manage-title {
+      color: #6b7280 !important;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 14px 16px 4px;
+      padding: 10px 4px 2px;
+      border-top: 1px solid rgba(15, 23, 42, 0.06);
+    }
+
+    .el-menu {
+      --el-menu-text-color: #374151 !important;
+      --el-menu-active-color: #007aff !important;
+      background: transparent !important;
+    }
+
+    .el-menu-item {
+      background: transparent !important;
+      color: #374151 !important;
+      border: 1px solid transparent;
+      border-radius: 12px !important;
+      transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.62) !important;
+        border-color: rgba(255, 255, 255, 0.82);
+        color: #111827 !important;
+      }
+    }
+
+    .choose-item {
+      background: var(--aside-menu-active-background) !important;
+      color: #007aff !important;
+      font-weight: 600 !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
+      box-shadow:
+        0 4px 14px rgba(15, 23, 42, 0.07),
+        inset 0 1px 0 #ffffff;
+    }
+  }
+
+  /* ========================================================================
+     4. Toolbar & Email List
+     ======================================================================== */
+  .email-container,
+  .box,
+  .user-box,
+  .reg-key,
+  .perm-box {
+    .header-actions {
+      background: rgba(255, 255, 255, 0.64) !important;
+      box-shadow: var(--header-actions-border) !important;
+
+      .icon {
+        box-sizing: content-box;
+        padding: 4px;
+        margin: -4px;
+        border-radius: 999px;
+        color: #374151;
+        transition: all 0.16s ease;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.9);
+          box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08), inset 0 1px 0 #ffffff;
+          color: #007aff;
+        }
+      }
+    }
+  }
+
+  .email-container {
+    background: rgba(255, 255, 255, 0.42);
+
+    .email-row {
+      background: rgba(255, 255, 255, 0.64);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.05) !important;
+      transition: background 0.16s ease, box-shadow 0.16s ease;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.92) !important;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      }
+
+      &[data-checked="true"] {
+        background: rgba(0, 122, 255, 0.09) !important;
+      }
+
+      .unread {
+        background: #007aff !important;
+        box-shadow: 0 0 8px rgba(0, 122, 255, 0.5);
+      }
+
+      .code-tag {
+        background: rgba(0, 122, 255, 0.1);
+        border: 1px solid rgba(0, 122, 255, 0.22);
+        border-radius: 999px;
+        padding: 1px 8px;
+        color: #0066d6 !important;
+      }
+    }
+  }
+
+  /* ========================================================================
+     5. Account Side Panel, Reader & Compose Window
+     ======================================================================== */
+  .account-box {
+    background: rgba(255, 255, 255, 0.48) !important;
+    border-right: 1px solid rgba(255, 255, 255, 0.78) !important;
+
+    .head-opt {
+      background: rgba(255, 255, 255, 0.68) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06) !important;
+    }
+
+    .item.el-card {
+      background: rgba(255, 255, 255, 0.72) !important;
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+      border-radius: 16px !important;
+      box-shadow: var(--lg-shadow-soft) !important;
+
+      &.choose-item {
+        background: var(--choose-account-background) !important;
+        border-color: rgba(0, 122, 255, 0.42) !important;
+        box-shadow: 0 8px 24px rgba(0, 122, 255, 0.12), inset 0 1px 0 #ffffff !important;
+      }
+    }
+  }
+
+  .box {
+    .email-info {
+      background: rgba(255, 255, 255, 0.74);
+      backdrop-filter: blur(18px) saturate(170%);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: var(--lg-shadow-soft);
+    }
+
+    .att-item {
+      background: rgba(255, 255, 255, 0.76) !important;
+      border: 1px solid rgba(255, 255, 255, 0.9) !important;
+      border-radius: 12px !important;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05), inset 0 1px 0 #ffffff;
+    }
+  }
+
+  .write-box {
+    background: rgba(255, 255, 255, 0.92) !important;
+    border: 1px solid rgba(255, 255, 255, 0.95) !important;
+    border-radius: 20px !important;
+    box-shadow: var(--lg-shadow-float) !important;
+
+    .title {
+      background: rgba(248, 250, 255, 0.88) !important;
+      border-bottom: 1px solid rgba(15, 23, 42, 0.07) !important;
+      border-radius: 19px 19px 0 0;
+    }
+  }
+
+  /* ========================================================================
+     6. Settings, Analysis & Login Cards (Optical Frosted Glass)
+     ======================================================================== */
+  .settings-page,
+  .settings-container {
+    background: transparent !important;
+
+    .settings-card {
+      background: rgba(255, 255, 255, 0.68) !important;
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+      border-radius: 20px !important;
+      box-shadow: var(--lg-shadow-soft) !important;
+    }
+  }
+
+  .analysis {
+    .number-item,
+    .picture-item,
+    .picture-cs-item {
+      background: rgba(255, 255, 255, 0.68) !important;
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.88) !important;
+      border-radius: 20px !important;
+      box-shadow: var(--lg-shadow-soft) !important;
+    }
+
+    .count-icon {
+      border-radius: 14px !important;
+      background: rgba(255, 255, 255, 0.82) !important;
+      border: 1px solid rgba(255, 255, 255, 0.95) !important;
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.1), inset 0 1px 0 #ffffff !important;
+      color: #007aff !important;
+    }
+  }
+
+  #login-box {
+    #background-wrap {
+      background:
+        radial-gradient(ellipse 65% 55% at 15% 15%, rgba(110, 178, 255, 0.55), transparent 65%),
+        radial-gradient(ellipse 60% 50% at 85% 22%, rgba(196, 156, 255, 0.5), transparent 65%),
+        radial-gradient(ellipse 62% 52% at 76% 88%, rgba(102, 232, 218, 0.48), transparent 65%),
+        linear-gradient(135deg, #e8f1ff 0%, #f5eeff 50%, #e6faf8 100%) !important;
+    }
+
+    .form-wrapper .container {
+      background: rgba(255, 255, 255, 0.66) !important;
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.92) !important;
+      border-radius: 26px !important;
+      box-shadow: var(--lg-shadow-float) !important;
+    }
+  }
+
+  /* ========================================================================
+     7. Element Plus Modern Apple Glass Controls
+     ======================================================================== */
+  .el-button--primary {
+    background: var(--lg-pill-primary) !important;
+    border: 1px solid rgba(255, 255, 255, 0.42) !important;
+    border-radius: 999px;
+    color: #ffffff !important;
+    box-shadow: 0 4px 14px rgba(0, 122, 255, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.48);
+    transition: all 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+
+    &:hover,
+    &:focus-visible {
+      filter: brightness(1.06);
+      box-shadow: 0 6px 18px rgba(0, 122, 255, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.62);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  .el-button--default:not(.is-text):not(.is-link):not(.mobile-search-button):not(.writer) {
+    background: rgba(255, 255, 255, 0.76) !important;
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    border-radius: 999px;
+    color: #1f2937 !important;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06), inset 0 1px 0 #ffffff;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(255, 255, 255, 0.96) !important;
+      color: #007aff !important;
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.12), inset 0 1px 0 #ffffff;
+    }
+  }
+
+  .el-input__wrapper,
+  .el-select__wrapper,
+  .el-textarea__inner {
+    background: rgba(255, 255, 255, 0.72) !important;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.09) inset, inset 0 1px 0 rgba(255, 255, 255, 0.9) !important;
+    border-radius: 12px;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.88) !important;
+      box-shadow: 0 0 0 1px rgba(0, 122, 255, 0.35) inset !important;
+    }
+
+    &.is-focus,
+    &.is-focused,
+    &:focus {
+      background: rgba(255, 255, 255, 0.96) !important;
+      box-shadow: 0 0 0 1.5px #007aff inset, 0 0 0 4px rgba(0, 122, 255, 0.16) !important;
+    }
+  }
+
+  /* Apple iOS-style Liquid Glass Switch */
+  .el-switch {
+    .el-switch__core {
+      background: rgba(120, 120, 128, 0.24) !important;
+      border: 1px solid rgba(255, 255, 255, 0.72) !important;
+      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.12);
+
+      .el-switch__action {
+        background: #ffffff !important;
+        box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18), 0 0 1px rgba(15, 23, 42, 0.12);
+      }
+    }
+
+    &.is-checked .el-switch__core {
+      background: linear-gradient(135deg, #34c759 0%, #30d158 100%) !important;
+      border-color: rgba(255, 255, 255, 0.5) !important;
+      box-shadow: 0 2px 10px rgba(52, 199, 89, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+    }
+  }
+
+  .el-dialog {
+    background: rgba(255, 255, 255, 0.84) !important;
+    backdrop-filter: blur(28px) saturate(190%);
+    -webkit-backdrop-filter: blur(28px) saturate(190%);
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-radius: 22px !important;
+    box-shadow: var(--lg-shadow-float) !important;
+    overflow: hidden;
+
+    .el-dialog__header {
+      border-bottom: 1px solid rgba(15, 23, 42, 0.06);
+      margin-right: 0;
+      padding: 14px 20px;
+    }
+  }
+
+  .el-popper.is-light,
+  .el-dropdown-menu,
+  .detail-dropdown {
+    background: rgba(255, 255, 255, 0.86) !important;
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.92) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--lg-shadow-float) !important;
+  }
+
+  .el-tag {
+    border-radius: 999px;
+    background: rgba(0, 122, 255, 0.1);
+    border-color: rgba(0, 122, 255, 0.18);
+    color: #0066d6;
+  }
+
+  .el-table {
+    --el-table-header-bg-color: rgba(255, 255, 255, 0.55);
+    --el-table-tr-bg-color: rgba(255, 255, 255, 0.45);
+    --el-table-row-hover-bg-color: rgba(255, 255, 255, 0.82);
+    --el-table-border-color: rgba(15, 23, 42, 0.06);
+    background: transparent !important;
+  }
+
+  .theme-card,
+  .icon-pack-card {
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(18px) saturate(170%);
+    -webkit-backdrop-filter: blur(18px) saturate(170%);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+    box-shadow: var(--lg-shadow-soft);
+  }
+
+  .icon-pack-preview {
+    background: rgba(255, 255, 255, 0.62) !important;
+    border-color: rgba(255, 255, 255, 0.88) !important;
+    border-radius: 10px !important;
+  }
+}

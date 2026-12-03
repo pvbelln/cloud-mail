@@ -3,6 +3,7 @@ import App from './App.vue';
 import router from './router';
 import './style.css';
 import './styles/theme-aero.scss';
+import './styles/theme-liquid-glass.scss';
 import '@/icons/aero-classic.js';
 import '@/icons/icon-packs.js';
 import { init } from '@/init/init.js';

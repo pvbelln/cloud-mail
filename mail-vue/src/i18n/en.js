@@ -32,6 +32,7 @@ const en = {
     lightTheme: 'Light',
     darkTheme: 'Dark',
     aeroTheme: 'Aero',
+    liquidGlassTheme: 'Liquid Glass',
     iconPack: 'Icon Pack',
     iconPackDefault: 'Default Flat',
     iconPackDefaultTag: 'Modern minimal',

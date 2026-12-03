@@ -11,6 +11,7 @@
         :class="{
           'preview-dark': option.value === 'dark',
           'preview-aero': option.value === 'aero',
+          'preview-liquid-glass': option.value === 'liquid-glass',
         }"
         aria-hidden="true"
       >
@@ -18,7 +19,7 @@
           <i/><i/><i/>
         </span>
         <span class="preview-main">
-          <span v-if="option.value === 'aero'" class="preview-topbar"/>
+          <span v-if="option.value === 'aero' || option.value === 'liquid-glass'" class="preview-topbar"/>
           <i/><i/><i/>
         </span>
       </span>
@@ -49,6 +50,7 @@ const themeOptions = [
   {label: 'lightTheme', value: 'light'},
   {label: 'darkTheme', value: 'dark'},
   {label: 'aeroTheme', value: 'aero'},
+  {label: 'liquidGlassTheme', value: 'liquid-glass'},
 ]
 
 const currentTheme = computed(() => normalizeTheme(uiStore.theme, uiStore.dark))
@@ -65,12 +67,12 @@ function changeTheme(nextTheme) {
 <style scoped lang="scss">
 .theme-options {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 180px));
+  grid-template-columns: repeat(4, minmax(0, 180px));
   gap: 16px;
   width: 100%;
-  max-width: 572px;
+  max-width: 768px;
 
-  @media (max-width: 640px) {
+  @media (max-width: 820px) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -212,6 +214,55 @@ function changeTheme(nextTheme) {
       i:nth-of-type(1) {
         width: 62%;
         background: linear-gradient(180deg, #4cb4ff, #1b82d6);
+      }
+    }
+  }
+
+  &.preview-liquid-glass {
+    border-color: rgba(255, 255, 255, 0.88);
+    border-radius: 7px;
+    background:
+      radial-gradient(circle at 18% 18%, rgba(125, 185, 255, 0.52), transparent 52%),
+      radial-gradient(circle at 86% 24%, rgba(202, 160, 255, 0.45), transparent 52%),
+      radial-gradient(circle at 74% 88%, rgba(118, 229, 232, 0.44), transparent 52%),
+      linear-gradient(135deg, #f3f7ff 0%, #faf5ff 52%, #eefcff 100%);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), 0 2px 8px rgba(15, 23, 42, 0.08);
+
+    i {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .preview-sidebar {
+      gap: 6px;
+      padding: 8px 6px;
+      background: rgba(255, 255, 255, 0.46);
+      border-right: 1px solid rgba(255, 255, 255, 0.75);
+
+      i:first-child {
+        height: 8px;
+        background: linear-gradient(135deg, rgba(0, 122, 255, 0.85), rgba(88, 86, 214, 0.8));
+        border-color: rgba(255, 255, 255, 0.55);
+      }
+    }
+
+    .preview-main {
+      gap: 7px;
+      padding: 6px 8px 8px;
+
+      .preview-topbar {
+        display: block;
+        height: 11px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.68);
+        border: 1px solid rgba(255, 255, 255, 0.9);
+      }
+
+      i:nth-of-type(1) {
+        width: 64%;
+        background: rgba(0, 122, 255, 0.28);
       }
     }
   }

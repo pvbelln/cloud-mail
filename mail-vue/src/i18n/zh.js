@@ -32,6 +32,7 @@ const zh = {
     lightTheme: '浅色',
     darkTheme: '深色',
     aeroTheme: 'Aero',
+    liquidGlassTheme: 'Liquid Glass',
     iconPack: '图标库',
     iconPackDefault: '默认扁平',
     iconPackDefaultTag: '现代简洁线条',

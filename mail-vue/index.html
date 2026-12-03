@@ -16,7 +16,7 @@
         const uiStore = JSON.parse(uiStoreStr)
         if (uiStore.theme === 'aero' || uiStore.theme === 'aero-new' || uiStore.theme === 'aero-classic') {
           theme = 'aero'
-        } else if (uiStore.theme === 'dark' || uiStore.theme === 'light') {
+        } else if (uiStore.theme === 'dark' || uiStore.theme === 'light' || uiStore.theme === 'liquid-glass') {
           theme = uiStore.theme
         } else if (uiStore.dark) {
           theme = 'dark'
@@ -27,6 +27,7 @@
       const root = document.documentElement
       root.classList.toggle('dark', theme === 'dark')
       root.classList.toggle('theme-aero', theme === 'aero')
+      root.classList.toggle('theme-liquid-glass', theme === 'liquid-glass')
     }
     const metaTag = document.getElementById('theme-color-meta');
     const isMobile = !window.matchMedia("(pointer: fine) and (hover: hover)").matches;
@@ -34,7 +35,9 @@
       ? (isMobile ? '#141414' : '#000000')
       : theme === 'aero'
         ? (isMobile ? '#2788dc' : '#cbe8ff')
-        : (isMobile ? '#FFFFFF' : '#F1F1F1');
+        : theme === 'liquid-glass'
+          ? (isMobile ? '#eaf2ff' : '#eef4ff')
+          : (isMobile ? '#FFFFFF' : '#F1F1F1');
     metaTag.setAttribute('content', metaColor);
   </script>
 </head>
@@ -47,6 +50,9 @@
   }
   .theme-aero {
     background: linear-gradient(180deg, #b8e1ff 0%, #e4f4ff 45%, #d6f5ec 100%);
+  }
+  .theme-liquid-glass {
+    background: linear-gradient(135deg, #eef4ff 0%, #f5eeff 50%, #ebf9ff 100%);
   }
   #loading-first {
     position: fixed;
